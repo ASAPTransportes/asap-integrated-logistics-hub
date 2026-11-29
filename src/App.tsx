@@ -1,0 +1,61 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import Services from "./pages/Services";
+import Infrastructure from "./pages/Infrastructure";
+import News from "./pages/News";
+import NewsArticle from "./pages/NewsArticle";
+import Careers from "./pages/Careers";
+import Contact from "./pages/Contact";
+import Company from "./pages/Company";
+import ScrollToTop from "./components/ScrollToTop";
+import { HelmetProvider } from "react-helmet-async";
+import ServiceEditorial from "./pages/ServiceEditorial";
+import { serviceContent } from "./lib/service-content";
+
+// Service Pages
+
+const queryClient = new QueryClient();
+
+const PageTransition = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  return <div key={pathname} className="page-transition">{children}</div>;
+};
+
+const App = () => (
+  <HelmetProvider>
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <ScrollToTop />
+        <PageTransition><Routes>
+          <Route path="/" element={<Index />} />
+
+          {/* Institutional pages */}
+          <Route path="/servicos" element={<Services />} />
+          <Route path="/infraestrutura" element={<Infrastructure />} />
+          <Route path="/carreiras" element={<Careers />} />
+          <Route path="/contato" element={<Contact />} />
+          <Route path="/a-empresa" element={<Company />} />
+          <Route path="/noticias" element={<News />} />
+          <Route path="/noticias/:slug" element={<NewsArticle />} />
+
+          {/* Service Pages */}
+          {serviceContent.map(service => <Route key={service.id} path={service.path} element={<ServiceEditorial serviceId={service.id} />} />)}
+
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes></PageTransition>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+  </HelmetProvider>
+);
+
+export default App;

@@ -1,0 +1,42 @@
+import { MapPin, Phone, Mail, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { company, whatsappUrl } from "@/lib/company";
+import logo from "@/assets/logo-asaptransportes.png";
+
+const Footer = () => {
+  const { pathname } = useLocation();
+  const quickLinks = [
+    { label: "A ASAP Transportes", href: pathname === "/" ? "#sobre" : "/#sobre" },
+    { label: "Serviços", href: "/servicos" },
+    { label: "Serviços de Terminal", href: "/servicos#terminal" },
+    { label: "Infraestrutura", href: "/infraestrutura" },
+    { label: "Notícias", href: "/noticias" },
+  ];
+  return (
+    <footer className="bg-primary pb-20 text-primary-foreground md:pb-0">
+      <div className="container mx-auto px-4 py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr]">
+          <div>
+            <a href="/" className="mb-5 inline-block rounded bg-primary-foreground p-3"><img src={logo} alt="ASAP Transportes" className="h-11 w-auto" /></a>
+            <p className="mb-5 max-w-md text-sm leading-relaxed text-primary-foreground/80">Mais de 20 anos de experiência em transporte rodoviário e soluções logísticas, com segurança e cuidado em cada operação.</p>
+            <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm leading-relaxed text-primary-foreground/80 hover:text-primary-foreground"><MapPin className="mt-1 h-4 w-4 shrink-0 text-accent" /><span>{company.address}<br />{company.addressDetail}</span></a>
+          </div>
+          <div><h3 className="mb-5 text-base text-primary-foreground">Links rápidos</h3><ul className="space-y-3">{quickLinks.map(link => <li key={link.label}><Link to={link.href} className="text-sm text-primary-foreground/80 hover:text-accent">{link.label}</Link></li>)}</ul></div>
+          <div><h3 className="mb-5 text-base text-primary-foreground">Fale com a ASAP Transportes</h3>
+            <div className="space-y-3 text-sm text-primary-foreground/80">
+              <a href="tel:1332161600" className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />(13) 3216-1600</a>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />(13) 99787-8569</a>
+              <a href="mailto:comercial@asaptransportes.com.br" className="flex items-start gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span className="break-all">comercial@asaptransportes.com.br</span></a>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-5">
+              <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-accent"><Instagram className="h-4 w-4" />Instagram<ArrowUpRight className="h-3 w-3" /></a>
+              <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-accent"><Linkedin className="h-4 w-4" />LinkedIn<ArrowUpRight className="h-3 w-3" /></a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-10 border-t border-primary-foreground/20 pt-6 text-xs leading-relaxed text-primary-foreground/70">2026 {company.legalName} CNPJ: {company.cnpj}. Todos os direitos reservados.</div>
+      </div>
+    </footer>
+  );
+};
+export default Footer;
