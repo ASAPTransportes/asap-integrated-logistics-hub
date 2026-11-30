@@ -1,15 +1,21 @@
 name: Publicar na KingHost
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.lovable/**'
   workflow_dispatch:
     inputs:
       server_dir:
         description: 'Pasta pública confirmada na KingHost, relativa ao login FTP e terminando em /'
         required: true
+        default: './'
         type: string
       dry_run:
-        description: 'Simular sem alterar arquivos (desmarque somente após conferir pasta e backup)'
+        description: 'Simular sem alterar arquivos'
         required: true
-        default: true
+        default: false
         type: boolean
 permissions:
   contents: read
@@ -32,7 +38,7 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ inputs.server_dir }}
+          FTP_SERVER_DIR: ${{ inputs.server_dir || './' }}
       - name: Instalar dependências de forma reproduzível
         run: |
           if ! npm ci --no-audit --no-fund; then
@@ -58,7 +64,7 @@ jobs:
           security: loose
           port: 21
           local-dir: ./dist/
-          server-dir: ${{ inputs.server_dir }}
-          dry-run: ${{ inputs.dry_run }}
+          server-dir: ${{ inputs.server_dir || './' }}
+          dry-run: ${{ inputs.dry_run == true }}
           dangerous-clean-slate: false
           log-level: minimal

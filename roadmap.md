@@ -169,7 +169,8 @@
 - [x] Corrigir a falha de instalação de pacotes no GitHub: arquivo de travas dessincronizado foi atualizado e a publicação ganhou alternativa automática
 - [x] Corrigir a recusa de conexão por certificado compartilhado da KingHost: validação afrouxada mantendo a criptografia
 - [x] Confirmar pasta pública vista pelo usuário FTP (`./`) e suporte a FTPS no servidor KingHost
-- [ ] Confirmar a nova versão no domínio após envio das fotos e favicon; depende da execução no GitHub pelo usuário
+- [x] Publicar automaticamente na KingHost a cada alteração, com pasta `./` fixa e sem simulação
+- [ ] Confirmar a nova versão no domínio após a primeira publicação automática
 
 ## Fidelidade da publicação e favicon
 - [x] Revisar todas as páginas com fotos, ícones, textos e caixas preservados

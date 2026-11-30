@@ -26,5 +26,6 @@
 - Keep fleet and facility counts in `src/lib/company.ts` and render them through `StatCounter`, which shows the final values until they enter view and skips the count-up when reduced motion is requested.
 - Render the AEO qualification mark and its wording through the shared `AeoBlock` on home and infrastructure, keeping the mark on a light tile so its navy typography stays legible.
 - Reuse `FleetStatsBar` on home and infrastructure and feed `LogoMarquee` from the license and partner logo maps in `src/lib/infrastructure-photos.ts`, keeping the marquee full-bleed with a reduced-motion fallback.
-- Render the "Do Porto de Santos para todo o Brasil" block through the shared `PortoBrasilBlock` immediately after the fleet counters on home and infrastructure, using the aerial port asset and coverage data from `src/lib/company.ts`.
-- Keep mission, vision and values wording in `src/lib/company.ts` and render it through the shared `CompanyPillars` cards on the company page, reusing the photo-card hover treatment so the copy stays in one source.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
+- Render `PortoBrasilBlock` right after the fleet counters on home and infrastructure, with coverage data from `src/lib/company.ts`.
+- Keep mission, vision and values in `src/lib/company.ts`, rendered via shared `CompanyPillars` cards with the photo-card hover.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
+- Auto-deploy to KingHost on push to main via FTPS into `./`; destination already validated.

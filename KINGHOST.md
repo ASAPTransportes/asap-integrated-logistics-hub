@@ -9,16 +9,13 @@ O envio usa os três Repository Secrets já cadastrados no GitHub: `FTP_SERVER`,
 3. Faça backup do site atual, incluindo o `.htaccess`. A publicação substitui arquivos de mesmo nome, inclusive `index.html` e `.htaccess`. Não apaga toda a pasta, mas futuras sincronizações podem remover arquivos controlados por esta publicação que deixaram de existir no projeto. Use uma pasta exclusiva para este site.
 4. Em **Settings → Pages**, desative a publicação antiga do GitHub Pages. Não aponte o DNS para `github.io`. O domínio deve continuar apontando para a KingHost.
 
-## Simular e publicar
+## Publicação automática
 
-1. Aguarde esta alteração aparecer no GitHub.
-2. Abra **Actions → Publicar na KingHost → Run workflow** e selecione `main`.
-3. Neste FTP, o login já abre na pasta pública: informe **`./`**, não `www/`. Mantenha **Simular sem alterar arquivos** marcado e execute.
-4. Confira o resultado. Uma simulação bem-sucedida não publica o site.
-5. Após confirmar pasta, conexão e backup, repita e desmarque a simulação para enviar os arquivos.
-6. Abra o domínio e uma página interna diretamente (por exemplo `/a-empresa`), atualize a página e confira imagens e navegação.
+Cada alteração salva no Lovable chega ao GitHub e dispara **Publicar na KingHost** sozinha, enviando o site para a pasta `./` (o login FTP já abre na pasta pública). Mudanças só em textos de documentação (`.md`) não disparam envio.
 
-O envio é manual nesta etapa: salvar mudanças no Lovable não sobrescreve a hospedagem automaticamente. A automação em cada atualização pode ser ativada depois da primeira transferência validada.
+Para reenviar manualmente: **Actions → Publicar na KingHost → Run workflow**. A pasta já vem como `./` e a simulação já vem desmarcada; marque a simulação apenas para testar sem alterar arquivos.
+
+Depois de publicar, abra o domínio e uma página interna diretamente (por exemplo `/a-empresa`), atualize a página e confira imagens e navegação.
 
 ## Notas
 
