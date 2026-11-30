@@ -106,14 +106,14 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
   return (
     <section className="relative page-header-offset">
       <div
-        className="relative h-[min(70svh,620px)] min-h-[480px] overflow-hidden md:h-[74svh] md:min-h-[520px] lg:h-[78svh] lg:max-h-[780px]"
+        className="relative flex min-h-[min(70svh,620px)] overflow-hidden md:min-h-[max(74svh,520px)] lg:min-h-[min(max(78svh,520px),780px)]"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
         <Carousel
           setApi={setApi}
           opts={{ loop: true }}
-          className="h-full w-full [&>div]:h-full"
+          className="absolute inset-0 h-full w-full [&>div]:h-full"
         >
           <CarouselContent className="ml-0 h-full">
             {slides.map((slide) => (
@@ -133,8 +133,8 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-photo-controls-overlay" />
 
         {/* Content */}
-        <div className="absolute inset-0">
-          <div className="container mx-auto flex h-full flex-col justify-center px-5 pb-20 pt-8 md:px-4 md:py-8">
+        <div className="relative flex w-full">
+          <div className="container mx-auto flex min-h-full flex-col justify-center px-5 pb-24 pt-8 md:px-4 md:pb-36 md:pt-10">
             <div className="max-w-2xl">
               {/* Badge - hidden on very small screens */}
               <div className="hidden sm:inline-flex mb-4 md:mb-6 items-center gap-2 rounded-full bg-photo-foreground/10 px-3 py-1.5 md:px-4 md:py-2 backdrop-blur-sm animate-fade-in">
