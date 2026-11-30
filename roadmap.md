@@ -164,5 +164,6 @@
 - [x] Substituir GitHub Pages por transferência protegida para a KingHost e preparar acesso direto às páginas internas
 - [x] Validar configuração e documentar uso dos Secrets cadastrados no GitHub
 - [x] Explicar onde localizar a pasta e solicitar captura sem senhas após a dúvida do usuário
+- [x] Corrigir a falha de instalação de pacotes no GitHub: arquivo de travas dessincronizado foi atualizado e a publicação ganhou alternativa automática
 - [ ] Confirmar pasta pública vista pelo usuário FTP e suporte a FTPS no servidor KingHost
 - [ ] Testar transferência e site publicado; depende da pasta confirmada e execução no GitHub

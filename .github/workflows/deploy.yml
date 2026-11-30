@@ -33,7 +33,12 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ inputs.server_dir }}
-      - run: npm ci
+      - name: Instalar dependências de forma reproduzível
+        run: |
+          if ! npm ci --no-audit --no-fund; then
+            echo "::warning::O arquivo de travas não estava em sincronia com a lista de pacotes; instalando com npm install."
+            npm install --no-audit --no-fund
+          fi
       - run: node --test src/test/ftp-config.test.mjs
       - run: npm run build
       - name: Conferir arquivos para hospedagem

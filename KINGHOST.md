@@ -23,6 +23,7 @@ O envio é manual nesta etapa: salvar mudanças no Lovable não sobrescreve a ho
 ## Notas
 
 - Apenas os arquivos compilados em `dist/` são enviados, incluindo o `.htaccess` para páginas internas. O arquivo `CNAME` não é enviado e não configura o domínio na KingHost.
+- A instalação de pacotes tenta primeiro a via reproduzível (`npm ci`). Se o arquivo de travas estiver dessincronizado, a publicação avisa e instala com `npm install` em vez de interromper. Depois disso, sincronize o arquivo de travas no Lovable para que a via reproduzível volte a ser usada.
 - Um check verde de uma execução antiga do GitHub Pages não comprova publicação na KingHost.
 - Se houver regras antigas de redirecionamento, PHP ou proteção no `.htaccess`, elas precisam ser conciliadas antes de substituir esse arquivo.
 - Servidores sem Apache/mod_rewrite precisam de uma configuração equivalente de fallback; confirme a plataforma se links internos retornarem erro 404.
