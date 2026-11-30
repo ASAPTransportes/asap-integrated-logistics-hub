@@ -161,6 +161,8 @@
 - [ ] Confirmar carregamento visual das fotos no preview — imagens CDN indisponíveis no servidor local; preview externo exige acesso autorizado
 
 ## Publicação na KingHost
+- [ ] Incluir as 40 fotos e marcas na publicação externa sem alterar o desenho das páginas
+- [ ] Verificar imagens e páginas no computador e celular; nova transferência à KingHost depende da execução pelo usuário
 - [x] Substituir GitHub Pages por transferência protegida para a KingHost e preparar acesso direto às páginas internas
 - [x] Validar configuração e documentar uso dos Secrets cadastrados no GitHub
 - [x] Explicar onde localizar a pasta e solicitar captura sem senhas após a dúvida do usuário
