@@ -5,7 +5,7 @@ O envio usa os três Repository Secrets já cadastrados no GitHub: `FTP_SERVER`,
 ## Antes da primeira transferência
 
 1. Confirme no painel da KingHost a pasta pública **como aparece para esse usuário FTP**. Não presuma `/www/`: o login pode já abrir dentro dela. A pasta deve terminar em `/`.
-2. Confirme suporte a FTPS explícito na porta 21, com certificado válido. O envio está configurado para conexão protegida e não ignora erros de certificado. Se a KingHost fornecer outra porta ou protocolo, confirme antes de executar.
+2. Confirme suporte a FTPS explícito na porta 21. O envio usa conexão protegida (ftps), mas com validação de certificado afrouxada (`security: loose`): a KingHost usa certificado compartilhado do cluster e a validação estrita recusava a conexão. Se a KingHost fornecer outra porta ou protocolo, confirme antes de executar.
 3. Faça backup do site atual, incluindo o `.htaccess`. A publicação substitui arquivos de mesmo nome, inclusive `index.html` e `.htaccess`. Não apaga toda a pasta, mas futuras sincronizações podem remover arquivos controlados por esta publicação que deixaram de existir no projeto. Use uma pasta exclusiva para este site.
 4. Em **Settings → Pages**, desative a publicação antiga do GitHub Pages. Não aponte o DNS para `github.io`. O domínio deve continuar apontando para a KingHost.
 
