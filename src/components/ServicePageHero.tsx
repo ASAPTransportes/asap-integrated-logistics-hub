@@ -10,7 +10,7 @@ interface ServicePageHeroProps {
 
 const ServicePageHero = ({ title, subtitle, backgroundImage }: ServicePageHeroProps) => (
   <section className="page-header-offset">
-    <div className="relative flex min-h-[400px] items-end overflow-hidden md:h-[66svh] md:min-h-[520px] md:max-h-[760px]">
+    <div className="relative flex min-h-[400px] items-end overflow-hidden md:min-h-[min(max(66svh,520px),760px)]">
       <img src={backgroundImage} alt={`${title} — ASAP Transportes`} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-service-overlay" />
       <div className="container relative mx-auto px-5 pb-9 pt-24 md:px-4 md:pb-14 md:pt-36">
