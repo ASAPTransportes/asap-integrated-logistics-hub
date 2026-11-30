@@ -158,15 +158,20 @@
 ## Fotos da frota em operação
 - [x] Adicionar rolagem automática com fotos existentes no bloco Estrutura que acompanha a sua operação
 - [x] Conferir movimento, pausa, ausência de transbordamento e movimento reduzido no computador e celular
-- [ ] Confirmar carregamento visual das fotos no preview — imagens CDN indisponíveis no servidor local; preview externo exige acesso autorizado
+- [x] Confirmar carregamento visual das fotos no preview com as cópias locais para publicação externa
 
 ## Publicação na KingHost
-- [ ] Incluir as 40 fotos e marcas na publicação externa sem alterar o desenho das páginas
-- [ ] Verificar imagens e páginas no computador e celular; nova transferência à KingHost depende da execução pelo usuário
+- [x] Incluir as 40 fotos e marcas na publicação externa sem alterar o desenho das páginas
+- [x] Verificar imagens e páginas no computador e celular, comparando 20 páginas com entrega de imagens simulada no domínio
 - [x] Substituir GitHub Pages por transferência protegida para a KingHost e preparar acesso direto às páginas internas
 - [x] Validar configuração e documentar uso dos Secrets cadastrados no GitHub
 - [x] Explicar onde localizar a pasta e solicitar captura sem senhas após a dúvida do usuário
 - [x] Corrigir a falha de instalação de pacotes no GitHub: arquivo de travas dessincronizado foi atualizado e a publicação ganhou alternativa automática
 - [x] Corrigir a recusa de conexão por certificado compartilhado da KingHost: validação afrouxada mantendo a criptografia
-- [ ] Confirmar pasta pública vista pelo usuário FTP e suporte a FTPS no servidor KingHost
-- [ ] Testar transferência e site publicado; depende da pasta confirmada e execução no GitHub
+- [x] Confirmar pasta pública vista pelo usuário FTP (`./`) e suporte a FTPS no servidor KingHost
+- [ ] Confirmar a nova versão no domínio após envio das fotos e favicon; depende da execução no GitHub pelo usuário
+
+## Fidelidade da publicação e favicon
+- [x] Revisar todas as páginas com fotos, ícones, textos e caixas preservados
+- [x] Usar o logo da empresa no favicon
+- [x] Preparar nova publicação e informar verificação pendente na KingHost
