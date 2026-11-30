@@ -106,7 +106,7 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
   return (
     <section className="relative page-header-offset">
       <div
-        className="relative flex min-h-[min(70svh,620px)] overflow-hidden md:min-h-[max(74svh,520px)] lg:min-h-[min(max(78svh,520px),780px)]"
+        className="page-hero-frame"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -133,49 +133,32 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-photo-controls-overlay" />
 
         {/* Content */}
-        <div className="relative flex w-full">
-          <div className="container mx-auto flex min-h-full flex-col justify-center px-5 pb-24 pt-8 md:px-4 md:pb-36 md:pt-10">
-            <div className="max-w-2xl">
-              {/* Badge - hidden on very small screens */}
-              <div className="hidden sm:inline-flex mb-4 md:mb-6 items-center gap-2 rounded-full bg-photo-foreground/10 px-3 py-1.5 md:px-4 md:py-2 backdrop-blur-sm animate-fade-in">
-                <Award className="h-3 w-3 md:h-4 md:w-4 text-accent" />
-                <span className="text-xs md:text-sm font-medium text-photo-foreground">
-                  +20 anos de excelência em logística
-                </span>
-              </div>
+        <div className="container relative mx-auto page-hero-content px-5 pb-28 md:px-4 md:pb-40">
+          <div className="max-w-3xl">
+            <div className="page-hero-eyebrow hero-reveal hero-reveal-1">
+              <span className="inline-flex items-center gap-2 rounded-full bg-photo-foreground/10 px-3 py-1.5 normal-case tracking-normal backdrop-blur-sm md:px-4 md:py-2">
+                <Award className="h-3 w-3 text-accent md:h-4 md:w-4" />
+                <span className="text-xs font-medium text-photo-foreground md:text-sm">+20 anos de excelência em logística</span>
+              </span>
+            </div>
 
-              {/* Headline */}
-              <h1
-                className="mb-4 text-3xl font-bold leading-tight text-photo-foreground sm:text-4xl md:mb-6 md:text-3xl lg:text-4xl xl:text-5xl animate-fade-in"
-                style={{ animationDelay: "0.1s" }}
-              >
-                {companyPage ? "ASAP Transportes" : <>Referência no{" "}
-                <span className="text-accent">
-                  transporte rodoviário
-                </span>{" "}
-                de cargas no Brasil</>}
-              </h1>
+            <h1 className="page-hero-title text-photo-foreground hero-reveal hero-reveal-2">
+              {companyPage ? "ASAP Transportes" : <>Referência no{" "}
+              <span className="text-accent">transporte rodoviário</span>{" "}
+              de cargas no Brasil</>}
+            </h1>
 
-              {/* Subheadline */}
-              <p
-                className="mb-6 text-sm leading-relaxed text-photo-foreground md:mb-10 md:text-base lg:text-lg animate-fade-in"
-                style={{ animationDelay: "0.2s" }}
-              >
-                {companyPage ? "Mais de 20 anos conectando operações, pessoas e destinos com planejamento e cuidado em cada etapa." : "Transporte rodoviário de cargas para todo o Brasil, com planejamento e cuidado em cada etapa."}
-              </p>
+            <p className="page-hero-lead text-photo-foreground hero-reveal hero-reveal-3">
+              {companyPage ? "Mais de 20 anos conectando operações, pessoas e destinos com planejamento e cuidado em cada etapa." : "Transporte rodoviário de cargas para todo o Brasil, com planejamento e cuidado em cada etapa."}
+            </p>
 
-              {/* CTAs */}
-              <div
-                className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap animate-fade-in"
-                style={{ animationDelay: "0.3s" }}
-              >
-                <Button variant="hero" size="lg" className="w-full sm:w-auto" asChild>
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Faça um Orçamento</a>
-                </Button>
-                <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
-                  <a href={companyPage ? "#sobre" : "#servicos"}>{companyPage ? "Conheça a empresa" : "Nossos Serviços"}</a>
-                </Button>
-              </div>
+            <div className="page-hero-actions flex-col items-start sm:flex-row hero-reveal hero-reveal-4">
+              <Button variant="hero" size="lg" className="w-full sm:w-auto" asChild>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Faça um Orçamento</a>
+              </Button>
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
+                <a href={companyPage ? "#sobre" : "#servicos"}>{companyPage ? "Conheça a empresa" : "Nossos Serviços"}</a>
+              </Button>
             </div>
           </div>
         </div>
