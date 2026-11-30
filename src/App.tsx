@@ -15,6 +15,8 @@ import Company from "./pages/Company";
 import ScrollToTop from "./components/ScrollToTop";
 import { HelmetProvider } from "react-helmet-async";
 import ServiceEditorial from "./pages/ServiceEditorial";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import CookieConsent from "./components/CookieConsent";
 import { serviceContent } from "./lib/service-content";
 
 // Service Pages
@@ -34,6 +36,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <CookieConsent />
         <PageTransition><Routes>
           <Route path="/" element={<Index />} />
 
@@ -42,6 +45,7 @@ const App = () => (
           <Route path="/infraestrutura" element={<Infrastructure />} />
           <Route path="/carreiras" element={<Careers />} />
           <Route path="/contato" element={<Contact />} />
+          <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
           <Route path="/a-empresa" element={<Company />} />
           <Route path="/noticias" element={<News />} />
           <Route path="/noticias/:slug" element={<NewsArticle />} />

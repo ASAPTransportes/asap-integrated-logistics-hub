@@ -176,3 +176,9 @@
 - [x] Revisar todas as páginas com fotos, ícones, textos e caixas preservados
 - [x] Usar o logo da empresa no favicon
 - [x] Preparar nova publicação e informar verificação pendente na KingHost
+
+## Privacidade e escolha de cookies
+- [x] Criar política de privacidade com link apenas no rodapé e nas opções do aviso
+- [x] Criar aviso discreto para aceitar, recusar, configurar ou abrir a política
+- [x] Ligar as escolhas ao Controle de Consentimento e permitir revisão pelo rodapé
+- [x] Testar escolhas, privacidade, navegação e apresentação no computador e celular

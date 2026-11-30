@@ -2,6 +2,7 @@ import { MapPin, Phone, Mail, Instagram, Linkedin, ArrowUpRight } from "lucide-r
 import { Link, useLocation } from "react-router-dom";
 import { company, whatsappUrl } from "@/lib/company";
 import logo from "@/assets/logo-asaptransportes.png";
+import { openCookieSettings } from "@/components/CookieConsent";
 
 const Footer = () => {
   const { pathname } = useLocation();
@@ -34,7 +35,13 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-primary-foreground/20 pt-6 text-xs leading-relaxed text-primary-foreground/70">2026 {company.legalName} CNPJ: {company.cnpj}. Todos os direitos reservados.</div>
+        <div className="mt-10 flex flex-col gap-4 border-t border-primary-foreground/20 pt-6 text-xs leading-relaxed text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
+          <p>2026 {company.legalName} CNPJ: {company.cnpj}. Todos os direitos reservados.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link to="/politica-de-privacidade" className="hover:text-primary-foreground">Política de Privacidade</Link>
+            <button type="button" onClick={openCookieSettings} className="text-left hover:text-primary-foreground">Configurações de cookies</button>
+          </div>
+        </div>
       </div>
     </footer>
   );

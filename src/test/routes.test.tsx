@@ -15,6 +15,7 @@ const menuDestinations = [
   { path: "/infraestrutura", heading: "Frota e Estrutura" },
   { path: "/noticias", heading: /Notícias sobre/ },
   { path: "/noticias/transporte-de-container-fcl", heading: /Container FCL/ },
+  { path: "/politica-de-privacidade", heading: "Política de Privacidade" },
   { path: "/servicos/dta", heading: "Transporte em DTA – Trânsito Aduaneiro" },
 ];
 
