@@ -8,7 +8,6 @@
 - Animate only routed main content on pathname changes and respect reduced motion so navigation feels gentle without moving the fixed header or changing anchor scroll behavior.
 - Keep separate shared radius tokens for controls, cards and media so visual softening stays consistent without making small buttons pill-shaped.
 - Use the shared QuoteBlock once immediately before the footer on all content pages; do not render secondary lead-capture forms.
-- Use shared photo overlay and foreground tokens in photo-led headers, independent of the page theme, so text remains legible across images and screen sizes.
 - Store complete service editorial content in `src/lib/service-content.ts` and render each route through `ServiceEditorial` so hierarchy, metadata and related links remain consistent without changing the home layout.
 - Preserve established transport paths and centralize terminal path mappings alongside service content to avoid accidental URL migrations.
 - Keep preview pages noindex and build canonical references from the confirmed host in company data; client Helmet metadata is provisional, not server-rendered SEO.
@@ -28,4 +27,4 @@
 - Render the AEO qualification mark and its wording through the shared `AeoBlock` on home and infrastructure, keeping the mark on a light tile so its navy typography stays legible.
 - Reuse `FleetStatsBar` on home and infrastructure and feed `LogoMarquee` from the license and partner logo maps in `src/lib/infrastructure-photos.ts`, keeping the marquee full-bleed with a reduced-motion fallback.
 - Render the "Do Porto de Santos para todo o Brasil" block through the shared `PortoBrasilBlock` immediately after the fleet counters on home and infrastructure, using the aerial port asset and coverage data from `src/lib/company.ts`.
-- Keep mission, vision and values wording in `src/lib/company.ts` and render it through the shared `CompanyPillars` cards on the company page, reusing the photo-card hover treatment so the copy stays in one source.- Page first sections use the shared `page-hero-*` and `hero-reveal` classes in `src/index.css` so titles sit at the same height on every route.
+- Keep mission, vision and values wording in `src/lib/company.ts` and render it through the shared `CompanyPillars` cards on the company page, reusing the photo-card hover treatment so the copy stays in one source.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
