@@ -18,7 +18,7 @@ const buttonVariants = cva(
         // ASAP Custom variants
         cta: "bg-accent text-accent-foreground shadow-none hover:bg-gold-primary",
         ctaOutline: "border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground",
-        whatsapp: "bg-whatsapp text-accent-foreground hover:bg-whatsapp-hover shadow-none",
+        whatsapp: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-none",
         hero: "bg-accent text-accent-foreground shadow-none hover:bg-gold-primary text-base",
         heroOutline: "border-2 border-photo-foreground/70 text-photo-foreground bg-photo-ink/60 hover:bg-photo-ink/80",
       },

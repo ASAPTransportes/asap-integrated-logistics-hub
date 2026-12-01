@@ -1,4 +1,4 @@
-import { whatsappUrl } from "@/lib/company";
+import QuoteLink from "@/components/QuoteLink";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -19,7 +19,7 @@ const ServicePageHero = ({ title, subtitle, backgroundImage }: ServicePageHeroPr
           <h1 className="page-hero-title text-photo-foreground hero-reveal hero-reveal-2">{title}</h1>
           <p className="page-hero-lead text-photo-foreground hero-reveal hero-reveal-3">{subtitle}</p>
           <div className="page-hero-actions hero-reveal hero-reveal-4">
-            <Button variant="hero" size="lg" asChild><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Faça um Orçamento <ArrowRight /></a></Button>
+            <Button variant="hero" size="lg" asChild><QuoteLink>Faça um Orçamento <ArrowRight /></QuoteLink></Button>
           </div>
         </div>
       </div>

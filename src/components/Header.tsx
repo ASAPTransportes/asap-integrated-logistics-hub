@@ -1,9 +1,10 @@
+import QuoteLink from "@/components/QuoteLink";
 import { useEffect, useState } from "react";
 import { Menu, Phone, ChevronDown, ArrowUpRight, Instagram, Linkedin, Truck, Container } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link, useLocation } from "react-router-dom";
-import { whatsappUrl, company, transportServices, terminalServices } from "@/lib/company";
+import { company, transportServices, terminalServices } from "@/lib/company";
 import logo from "@/assets/logo-asaptransportes.png";
 import { terminalServicePaths } from "@/lib/service-content";
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
@@ -65,7 +66,7 @@ const Header = () => {
           </Popover>
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="cta" className="hidden sm:inline-flex" asChild><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></a></Button>
+          <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" aria-label="Abrir menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>
             <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md lg:hidden">
@@ -79,7 +80,7 @@ const Header = () => {
                 <Button variant="ghost" className="h-12 w-full justify-between px-3 text-base" aria-expanded={mobileContactOpen} aria-controls="mobile-contact" onClick={() => { setMobileContactOpen(!mobileContactOpen); setMobileServicesOpen(false); }}>Fale Conosco <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${mobileContactOpen ? "rotate-180" : ""}`} /></Button>
                 {mobileContactOpen && <div id="mobile-contact" className="mt-2 rounded-lg bg-muted p-2"><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>Carreiras<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>Contato<ArrowUpRight /></Link></Button></div>}
               </nav>
-              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></a></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{company.phone}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin /></a></Button></div></div></div>
+              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{company.phone}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin /></a></Button></div></div></div>
             </SheetContent>
           </Sheet>
         </div>

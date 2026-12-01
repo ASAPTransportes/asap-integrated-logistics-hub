@@ -1,6 +1,6 @@
+import QuoteLink from "@/components/QuoteLink";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { whatsappUrl } from "@/lib/company";
 
 const WhatsAppButton = () => {
   return (
@@ -12,10 +12,10 @@ const WhatsAppButton = () => {
         asChild
         className="h-12 w-12 gap-2 rounded-full p-0 md:h-12 md:w-auto md:px-6 md:text-base"
       >
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Dúvidas e orçamentos pelo WhatsApp" title="Dúvidas e orçamentos pelo WhatsApp">
+        <QuoteLink aria-label="Dúvidas e orçamentos" title="Dúvidas e orçamentos">
         <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />
         <span className="hidden md:inline">Dúvidas e Orçamentos</span>
-        </a>
+        </QuoteLink>
       </Button>
     </div>
   );

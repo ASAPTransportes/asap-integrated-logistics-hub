@@ -1,0 +1,73 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import QuoteDialog from "@/components/QuoteDialog";
+import QuoteLink from "@/components/QuoteLink";
+import { brevoFormUrl, quoteFormSchema, quoteWhatsAppUrl, submitQuote } from "@/lib/quote-form";
+import { company } from "@/lib/company";
+
+const contact = { nome: "Teste Integração", empresa: "Empresa Teste", email: "teste@example.com", telefone: "11900000000" };
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) }));
+  Object.defineProperty(AbortSignal, "timeout", { configurable: true, value: () => new AbortController().signal });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe("Brevo quote delivery", () => {
+  it("sends the exact field mapping from the owner's form", async () => {
+    await submitQuote(contact);
+    const [url, options] = vi.mocked(fetch).mock.calls[0];
+    expect(url).toBe(`${brevoFormUrl}?isAjax=1`);
+    expect(options?.method).toBe("POST");
+    const body = options?.body as FormData;
+    expect(body.get("_DETECTED_POSTALCODE")).toBe(contact.nome);
+    expect(body.get("_DETECTED_CITY")).toBe(contact.empresa);
+    expect(body.get("EMAIL")).toBe(contact.email);
+    expect(body.get("SMS")).toBe("+5511900000000");
+    expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
+    expect(body.get("locale")).toBe("pt");
+  });
+  it("does not treat a rejected lead as sent, even with HTTP 200", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ success: false, message: "Brevo rejected submission" }) } as Response);
+    await expect(submitQuote(contact)).rejects.toThrow("Brevo rejected submission");
+  });
+  it("preserves the provider's validation error for HTTP 400", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: false, json: async () => ({ success: false, errors: { SMS: "Invalid phone" } }) } as Response);
+    await expect(submitQuote(contact)).rejects.toThrow("Invalid phone");
+  });
+  it("does not treat an unreadable response as sent", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => { throw new SyntaxError(); } } as unknown as Response);
+    await expect(submitQuote(contact)).rejects.toThrow();
+  });
+  it("rejects invalid input before sending it externally", async () => {
+    await expect(submitQuote({ ...contact, email: "invalid" })).rejects.toThrow();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(quoteFormSchema.safeParse({ ...contact, telefone: "123" }).success).toBe(false);
+  });
+  it("blocks filled spam traps before sending", async () => {
+    await expect(submitQuote(contact, "bot")).rejects.toThrow();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("opens the official WhatsApp with encoded contact and service data", () => {
+    const url = new URL(quoteWhatsAppUrl(contact, "Container FCL"));
+    expect(url.origin).toBe("https://wa.me");
+    expect(url.pathname).toBe(`/${company.whatsapp}`);
+    expect(url.searchParams.get("text")).toContain(contact.nome);
+    expect(url.searchParams.get("text")).toContain(contact.empresa);
+    expect(url.searchParams.get("text")).toContain("Container FCL");
+  });
+  it("sends once before allowing WhatsApp or waiting, without resubmitting", async () => {
+    render(<BrowserRouter><QuoteLink>Orçamento</QuoteLink><QuoteDialog /></BrowserRouter>);
+    fireEvent.click(screen.getByRole("link", { name: "Orçamento" }));
+    fireEvent.change(screen.getByLabelText("Nome"), { target: { value: contact.nome } });
+    fireEvent.change(screen.getByLabelText("Empresa"), { target: { value: contact.empresa } });
+    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: contact.email } });
+    fireEvent.change(screen.getByLabelText("WhatsApp"), { target: { value: contact.telefone } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
+    const link = await screen.findByRole("link", { name: "Ir para WhatsApp" });
+    expect(new URL(link.getAttribute("href") ?? "").pathname).toBe(`/${company.whatsapp}`);
+    fireEvent.click(screen.getByRole("button", { name: "Aguardar contato" }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+  });
+});

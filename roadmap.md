@@ -1,5 +1,12 @@
 # Roadmap
 
+## Formulário Brevo nos botões de orçamento
+- [ ] Abrir um único formulário em janela pelos botões de orçamento e WhatsApp
+- [ ] Enviar ao Brevo e oferecer WhatsApp ou aguardar contato somente após confirmação
+- [ ] Deixar o botão flutuante azul com texto branco e atualizar privacidade
+- [ ] Testar envio, falhas e apresentação no computador e celular
+- [ ] Confirmar chegada do contato na conta Brevo — depende de acesso do proprietário
+
 ## Refinamento no celular
 - [x] Organizar menu com navegação limpa, grupos de serviços e contato
 - [x] Ajustar banners, títulos, áreas de toque e botão flutuante sem alterar o desktop

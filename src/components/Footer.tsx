@@ -1,6 +1,7 @@
+import QuoteLink from "@/components/QuoteLink";
 import { MapPin, Phone, Mail, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { company, whatsappUrl } from "@/lib/company";
+import { company } from "@/lib/company";
 import logo from "@/assets/logo-asaptransportes.png";
 import { openCookieSettings } from "@/components/CookieConsent";
 
@@ -26,7 +27,7 @@ const Footer = () => {
           <div><h3 className="mb-5 text-base text-primary-foreground">Fale com a ASAP Transportes</h3>
             <div className="space-y-3 text-sm text-primary-foreground/80">
               <a href="tel:1332161600" className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />(13) 3216-1600</a>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />(13) 99787-8569</a>
+              <QuoteLink className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />(13) 99787-8569</QuoteLink>
               <a href="mailto:comercial@asaptransportes.com.br" className="flex items-start gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span className="break-all">comercial@asaptransportes.com.br</span></a>
             </div>
             <div className="mt-6 flex flex-wrap gap-5">

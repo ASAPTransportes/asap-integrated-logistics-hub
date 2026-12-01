@@ -43,10 +43,10 @@ const PrivacyPolicy = () => (
           <section aria-labelledby="privacidade-contato" className="mb-10">
             <h2 id="privacidade-contato" className="mb-4 text-2xl">2. Dados que você decide enviar</h2>
             <p className="mb-4 leading-relaxed text-muted-foreground">
-              Este site não possui cadastro, login nem formulário de orçamento. Se você entrar em contato por telefone, e-mail, WhatsApp ou redes sociais, poderemos receber os dados que você decidir informar, como nome, empresa, contato, necessidade logística ou currículo.
+              O formulário de contato e orçamento solicita nome, empresa, e-mail e WhatsApp. Esses dados são enviados ao Brevo, fornecedor utilizado pela ASAP para receber solicitações de atendimento. Após o envio, você pode abrir o WhatsApp com uma mensagem contendo seus dados ou aguardar nosso contato. O site não possui cadastro nem login. Também podemos receber informações que você decidir enviar por telefone, e-mail, redes sociais ou em candidaturas.
             </p>
             <p className="leading-relaxed text-muted-foreground">
-              Usamos essas informações para responder à solicitação, preparar propostas, prestar atendimento, manter registros da relação comercial ou avaliar candidaturas. O conteúdo também passa pelos fornecedores do canal escolhido, como sua operadora, provedor de e-mail ou plataforma de mensagens.
+              Usamos essas informações para responder à solicitação, preparar propostas, prestar atendimento, manter registros da relação comercial ou avaliar candidaturas. O preenchimento não autoriza automaticamente o envio de publicidade. O conteúdo também passa pelos fornecedores do canal escolhido, como o Brevo, sua operadora, provedor de e-mail ou plataforma de mensagens. Consulte a <a className="font-semibold text-primary underline underline-offset-4" href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">política de privacidade do Brevo</a>.
             </p>
           </section>
 

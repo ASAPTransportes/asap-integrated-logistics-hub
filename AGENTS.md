@@ -29,3 +29,4 @@
 - Render `PortoBrasilBlock` right after the fleet counters on home and infrastructure, with coverage data from `src/lib/company.ts`.
 - Keep mission, vision and values in `src/lib/company.ts`, rendered via shared `CompanyPillars` cards with the photo-card hover.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
 - Auto-deploy to KingHost on push to main via FTPS into `./`; destination already validated.
+- Use one global QuoteDialog with Brevo acknowledgement before choices to prevent false lead success.

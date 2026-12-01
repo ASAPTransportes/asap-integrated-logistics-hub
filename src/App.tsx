@@ -17,6 +17,7 @@ import { HelmetProvider } from "react-helmet-async";
 import ServiceEditorial from "./pages/ServiceEditorial";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CookieConsent from "./components/CookieConsent";
+import QuoteDialog from "./components/QuoteDialog";
 import { serviceContent } from "./lib/service-content";
 
 // Service Pages
@@ -37,6 +38,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <CookieConsent />
+        <QuoteDialog />
         <PageTransition><Routes>
           <Route path="/" element={<Index />} />
 

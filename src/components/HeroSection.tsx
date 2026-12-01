@@ -1,4 +1,4 @@
-import { whatsappUrl } from "@/lib/company";
+import QuoteLink from "@/components/QuoteLink";
 import { useEffect, useState } from "react";
 import { Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -154,7 +154,7 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
 
             <div className="page-hero-actions flex-col items-start sm:flex-row hero-reveal hero-reveal-4">
               <Button variant="hero" size="lg" className="w-full sm:w-auto" asChild>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Faça um Orçamento</a>
+                <QuoteLink>Faça um Orçamento</QuoteLink>
               </Button>
               <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
                 <a href={companyPage ? "#sobre" : "#servicos"}>{companyPage ? "Conheça a empresa" : "Nossos Serviços"}</a>
