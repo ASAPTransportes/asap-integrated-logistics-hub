@@ -1,5 +1,11 @@
 # Roadmap
 
+## Título e botão flutuante
+- [x] Corrigir o título para “Fale com a ASAP Transportes”
+- [x] Usar cantos padrão no computador e alternar “Orçamentos” e “Dúvidas”
+- [x] Manter círculo no celular com destaque animado e respeitar movimento reduzido
+- [x] Conferir botão e abertura do formulário no computador e celular
+
 ## Formulário Brevo nos botões de orçamento
 - [ ] Abrir um único formulário em janela pelos botões de orçamento e WhatsApp
 - [ ] Enviar ao Brevo e oferecer WhatsApp ou aguardar contato somente após confirmação
