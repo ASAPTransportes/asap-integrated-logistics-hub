@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Shield, Award, FileCheck, Building2 } from "lucide-react";
 import truckFleet from "@/assets/truck-fleet-3.png";
-import truckProject from "@/assets/truck-project.jpg";
+import { operationYardPhoto } from "@/lib/infrastructure-photos";
 
 const InfrastructureSection = () => {
   const features = [
@@ -71,8 +71,10 @@ const InfrastructureSection = () => {
             </div>
             <div className="rounded-xl md:rounded-2xl overflow-hidden shadow-xl">
               <img 
-                src={truckProject} 
-                alt="Cargas Projeto - ASAP Transportes" 
+                src={operationYardPhoto.url}
+                alt={operationYardPhoto.alt}
+                width={operationYardPhoto.width}
+                height={operationYardPhoto.height}
                 className="w-full h-40 md:h-56 object-cover"
               />
             </div>

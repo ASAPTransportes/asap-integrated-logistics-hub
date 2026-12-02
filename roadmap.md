@@ -1,5 +1,9 @@
 # Roadmap
 
+## Foto de infraestrutura da home
+- [x] Substituir a foto de caminhão e guindaste por uma das imagens anexadas em todas as aparições
+- [x] Conferir a home e notícias no computador e celular e incluir a foto na publicação KingHost
+
 ## Título e botão flutuante
 - [x] Corrigir o título para “Fale com a ASAP Transportes”
 - [x] Usar cantos padrão no computador e alternar “Orçamentos” e “Dúvidas”

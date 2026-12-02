@@ -15,6 +15,7 @@ import ibamaLogo from "@/assets/logo-licencas-ibama.webp.asset.json";
 import anttLogo from "@/assets/logo-licencas-antt.webp.asset.json";
 import armyLogo from "@/assets/logo-licencas-exercito.webp.asset.json";
 import federalPoliceLogo from "@/assets/logo-licencas-policia-federal.webp.asset.json";
+import operationYardAsset from "@/assets/caminhao-asap-guindaste-patio.png.asset.json";
 
 export interface InfrastructurePhoto {
   url: string;
@@ -22,6 +23,13 @@ export interface InfrastructurePhoto {
   width?: number;
   height?: number;
 }
+
+export const operationYardPhoto: InfrastructurePhoto = {
+  url: operationYardAsset.url,
+  alt: "Caminhão da ASAP Transportes com caixas de madeira e guindaste em operação no pátio",
+  width: 1402,
+  height: 1122,
+};
 
 export const safetyPhotos: Record<string, InfrastructurePhoto> = {
   "transporte-rodoviario": { url: roadPhoto.url, alt: "Caminhão dourado e azul da ASAP Transportes com contêiner trafegando em rodovia", width: 1500, height: 1200 },

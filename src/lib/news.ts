@@ -1,5 +1,5 @@
 import truckContainer from "@/assets/truck-container.png";
-import truckProject from "@/assets/truck-project.jpg";
+import { operationYardPhoto } from "@/lib/infrastructure-photos";
 import truckFleet from "@/assets/truck-fleet-3.png";
 
 export interface BlogArticle {
@@ -27,7 +27,7 @@ export const articles: BlogArticle[] = [
   {
     slug: "cuidados-com-cargas-projeto", title: "Cargas projeto: planejamento para operações fora do padrão", category: "Operações especiais", date: "2026-11-25", readingMinutes: 3,
     excerpt: "Dimensões, peso e condições de acesso precisam ser avaliados antes de movimentar uma carga especial.",
-    image: truckProject, imageAlt: "Movimentação de carga projeto com caminhão da ASAP Transportes e guindaste",
+    image: operationYardPhoto.url, imageAlt: operationYardPhoto.alt,
     sections: [
       { title: "Cada carga exige uma avaliação", paragraphs: ["Equipamentos industriais e volumes com dimensões ou pesos especiais podem exigir recursos diferentes de uma operação convencional. Por isso, o planejamento começa com informações detalhadas sobre a carga e os locais envolvidos."] },
       { title: "Rota, acesso e movimentação", paragraphs: ["Altura, largura, comprimento e peso influenciam a definição do veículo e do percurso. A análise também deve considerar os acessos aos locais de coleta e entrega e a necessidade de equipamentos para carga e descarga.", "Dependendo das características da operação, podem ser necessárias autorizações específicas e medidas adicionais de segurança. As exigências precisam ser avaliadas para cada trajeto, sem presumir que toda carga especial tem o mesmo tratamento."] },

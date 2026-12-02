@@ -11,7 +11,7 @@ import { company } from "@/lib/company";
 import { serviceContent, type EditorialEntry, type ServiceContent } from "@/lib/service-content";
 import { servicePhotos } from "@/lib/service-photos";
 import roadPhoto from "@/assets/truck-road.png";
-import projectPhoto from "@/assets/truck-project.jpg";
+import { operationYardPhoto } from "@/lib/infrastructure-photos";
 import loadingAsset from "@/assets/container-loading.webp.asset.json";
 import storageAsset from "@/assets/container-storage.webp.asset.json";
 import palletsAsset from "@/assets/cargo-pallets.webp.asset.json";
@@ -50,7 +50,7 @@ export default function ServiceEditorial({ serviceId }: { serviceId: string }) {
   if (!service) return null;
   const hero = service.blocks[0];
   const paragraphs = hero.filter(entry => entry.type === "p");
-  const photo = service.id === "cargas-projeto" ? projectPhoto : roadPhoto;
+  const photo = service.id === "cargas-projeto" ? operationYardPhoto.url : roadPhoto;
   const terminalPhoto = terminalPhotos[service.id];
   const approvedPhotos = servicePhotos[service.id];
   const pageUrl = `${company.siteUrl}${service.path}`;
