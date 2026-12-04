@@ -11,7 +11,7 @@ const NewsSection = () => (
         <div><p className="mb-3 text-xs font-semibold uppercase text-muted-foreground">Notícias & Conteúdo</p><h2 className="text-3xl md:text-4xl">Logística em pauta</h2></div>
         <Button variant="outline" asChild><Link to="/noticias">Ver todas as publicações <ArrowRight /></Link></Button>
       </div>
-      <div className="grid gap-6 md:grid-cols-3">{articles.map(article => <NewsCard key={article.slug} article={article} />)}</div>
+      <div className="grid gap-6 md:grid-cols-3">{articles.slice(0, 3).map(article => <NewsCard key={article.slug} article={article} />)}</div>
     </div>
   </section>
 );

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Artigo sobre restrição de cargas em Guarulhos
+- [x] Incluir o conteúdo enviado com cronograma, exceções e identificação da fonte
+- [x] Criar capa ilustrativa 1600 × 900 com caminhão ASAP e terminal aeroportuário
+- [x] Conferir artigo, descoberta no blog e fotos no computador e celular
+- [ ] Acrescentar link do comunicado oficial da GRU Airport — aguarda link do usuário
+
 ## Foto de infraestrutura da home
 - [x] Substituir a foto de caminhão e guindaste por uma das imagens anexadas em todas as aparições
 - [x] Conferir a home e notícias no computador e celular e incluir a foto na publicação KingHost
