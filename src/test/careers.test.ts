@@ -2,18 +2,24 @@ import { describe, expect, it } from "vitest";
 import { careerOpenings, careerApplicationUrl } from "@/lib/careers";
 
 describe("oportunidades de trabalho", () => {
-  it("disponibiliza vaga de motorista categoria D", () => {
-    expect(careerOpenings.find(job => job.id === "motorista-d")?.license).toBe("D");
+  it("substitui todas as vagas anteriores por uma única oportunidade de estágio", () => {
+    expect(careerOpenings.map(job => job.title)).toEqual(["Estagiário(a) de Operações"]);
   });
-  it("disponibiliza vaga de motorista categoria E", () => {
-    expect(careerOpenings.find(job => job.id === "motorista-e")?.license).toBe("E");
+  it("oferece a oportunidade na unidade de Santos/SP", () => {
+    expect(careerOpenings[0]?.location).toBe("Santos/SP");
   });
-  it("disponibiliza vaga de analista de transportes", () => {
-    expect(careerOpenings.some(job => job.id === "analista-transportes")).toBe(true);
+  it("exige Ensino Superior em andamento e o perfil informado", () => {
+    expect(careerOpenings[0]?.requirements).toEqual(["Cursando o Ensino Superior", "Boa comunicação", "Organização", "Vontade de aprender"]);
+  });
+  it("inclui as quatro áreas de aprendizado informadas", () => {
+    expect(careerOpenings[0]?.activities).toEqual(["Logística", "Atendimento ao cliente", "Agendamento de carregamentos", "Rotinas operacionais"]);
+  });
+  it("inclui os quatro benefícios informados", () => {
+    expect(careerOpenings[0]?.benefits).toEqual(["Bolsa-auxílio", "Seguro de Vida CIEE", "TotalPass", "Vale-transporte"]);
   });
   it("envia candidaturas ao endereço de recrutamento com a vaga no assunto", () => {
-    const url = new URL(careerApplicationUrl("Motorista — Categoria D"));
+    const url = new URL(careerApplicationUrl("Estagiário(a) de Operações"));
     expect(url.pathname).toBe("recrutamento@asaptransportes.com.br");
-    expect(url.searchParams.get("subject")).toBe("Candidatura — Motorista — Categoria D");
+    expect(url.searchParams.get("subject")).toBe("Candidatura — Estagiário(a) de Operações");
   });
 });
