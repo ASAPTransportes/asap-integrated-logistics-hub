@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link, useLocation } from "react-router-dom";
 import { company, transportServices, terminalServices } from "@/lib/company";
-import aeoMark from "@/assets/aeo-operador-economico-autorizado-qualificado.png.asset.json";
+import aeoMark from "@/assets/aeo-conformidade-qualificado.png.asset.json";
 import logo from "@/assets/logo-asaptransportes.png";
 import { terminalServicePaths } from "@/lib/service-content";
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";

@@ -1,4 +1,4 @@
-import aeoMark from "@/assets/aeo-operador-economico-autorizado-qualificado.png.asset.json";
+import aeoMark from "@/assets/aeo-conformidade-qualificado.png.asset.json";
 
 export const AEO_MARK_ALT = "Marca do programa Operador Econômico Autorizado (AEO), categoria Qualificado";
 
