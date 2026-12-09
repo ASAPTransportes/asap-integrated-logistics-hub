@@ -1,3 +1,13 @@
+# Atualização institucional e canais de contato
+- [ ] Criar menu A empresa com Sobre nós e Nossa história usando o anexo
+- [ ] Mostrar escritório e pátio em todos os blocos de endereço
+- [ ] Incluir Google Maps na página Contato
+- [ ] Adicionar Área do cliente no cabeçalho
+- [ ] Destacar AEO no cabeçalho e páginas institucionais
+- [ ] Diagnosticar e corrigir impedimento no orçamento
+- [ ] Criar formulários Como estou dirigindo e Seja um fornecedor — aguarda destino de recebimento
+- [ ] Conferir menus, páginas e formulários no computador e celular
+
 # Roadmap
 
 ## Artigo sobre restrição de cargas em Guarulhos
