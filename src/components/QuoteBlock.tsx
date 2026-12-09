@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { company } from "@/lib/company";
+import { companyLocations } from "@/lib/company";
 
 const contacts = [
   {
@@ -16,13 +16,7 @@ const contacts = [
     detail: "",
     href: "mailto:comercial@asaptransportes.com.br",
   },
-  {
-    icon: MapPin,
-    label: "Endereço",
-    value: company.address,
-    detail: company.addressDetail,
-    href: company.mapsUrl,
-  },
+  ...companyLocations.map(location => ({ icon: MapPin, label: location.title, value: location.address, detail: location.detail, href: location.mapsUrl })),
 ];
 
 const QuoteBlock = (_props: { initialService?: string }) => {
@@ -30,7 +24,7 @@ const QuoteBlock = (_props: { initialService?: string }) => {
     <section id="contato" className="bg-background py-12 md:py-16 lg:py-20">
       <div className="container mx-auto px-4">
         {/* Contacts below */}
-        <div className="grid grid-cols-1 gap-3 md:gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:gap-4 lg:grid-cols-4">
           {contacts.map((contact) => (
             <a
               key={contact.label}

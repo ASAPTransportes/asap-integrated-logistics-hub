@@ -62,7 +62,7 @@ export default function QuoteDialog() {
             <div><label htmlFor="quote-empresa" className="mb-2 block text-sm font-semibold">Empresa</label><Input id="quote-empresa" name="empresa" autoComplete="organization" required minLength={2} maxLength={200} /></div>
             <div><label htmlFor="quote-email" className="mb-2 block text-sm font-semibold">E-mail</label><Input id="quote-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
             <div><label htmlFor="quote-telefone" className="mb-2 block text-sm font-semibold">WhatsApp</label><div className="flex items-center gap-2"><span className="text-sm font-semibold">+55</span><Input id="quote-telefone" name="telefone" type="tel" autoComplete="tel-national" placeholder="DDD + número" required maxLength={25} /></div></div>
-            <input type="text" name="email_address_check" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <input type="text" name="email_address_check" value="" readOnly className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           </fieldset>
           <p className="text-xs leading-relaxed text-muted-foreground">Seus dados serão enviados à ASAP pelo Brevo para atender sua solicitação. <Link to="/politica-de-privacidade" onClick={() => setOpen(false)} className="font-semibold text-primary underline underline-offset-4">Política de Privacidade</Link></p>
           {error && <p role="alert" className="text-sm leading-relaxed text-destructive">{error}</p>}

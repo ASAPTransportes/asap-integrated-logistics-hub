@@ -24,7 +24,7 @@ describe("Brevo quote delivery", () => {
     expect(body.get("_DETECTED_POSTALCODE")).toBe(contact.nome);
     expect(body.get("_DETECTED_CITY")).toBe(contact.empresa);
     expect(body.get("EMAIL")).toBe(contact.email);
-    expect(body.get("SMS")).toBe("+5511900000000");
+    expect(body.get("SMS")).toBe("5511900000000");
     expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
     expect(body.get("locale")).toBe("pt");
   });
@@ -44,6 +44,10 @@ describe("Brevo quote delivery", () => {
     await expect(submitQuote({ ...contact, email: "invalid" })).rejects.toThrow();
     expect(fetch).not.toHaveBeenCalled();
     expect(quoteFormSchema.safeParse({ ...contact, telefone: "123" }).success).toBe(false);
+  });
+  it("accepts the same phone with or without the Brazilian country code", () => {
+    expect(quoteFormSchema.parse({ ...contact, telefone: "+55 (11) 90000-0000" }).telefone).toBe("11900000000");
+    expect(quoteFormSchema.parse({ ...contact, telefone: "(11) 90000-0000" }).telefone).toBe("11900000000");
   });
   it("blocks filled spam traps before sending", async () => {
     await expect(submitQuote(contact, "bot")).rejects.toThrow();

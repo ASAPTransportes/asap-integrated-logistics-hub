@@ -15,6 +15,8 @@ export const company = {
   phoneUrl: "tel:+551332161600",
   whatsappDisplay: "(13) 99787-8569",
   email: "comercial@asaptransportes.com.br",
+  contactFormsEmail: "queila@asaptransportes.com.br",
+  clientAreaUrl: "https://sistema.asaptransportes.com.br/cargas/agenda-2",
   recruitmentEmail: "recrutamento@asaptransportes.com.br",
 };
 
@@ -99,3 +101,7 @@ export function createWhatsAppUrl(data: QuoteData) {
 ${services.map(service => `• ${service}`).join("\n")}`;
   return `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+export const companyLocations = [
+  { id: "office", title: "Escritório — Santos/SP", address: "Av. Presidente Wilson, 151, Sala 152", detail: "José Menino — CEP: 11065-201", query: "Av. Presidente Wilson, 151, José Menino, Santos, SP, 11065-201" },
+  { id: "yard", title: "Pátio — São Vicente/SP", address: "Av. Penedo, 901", detail: "Catiapoã — CEP: 11370-400", query: "Av. Penedo, 901, Catiapoã, São Vicente, SP, 11370-400" },
+].map(location => ({ ...location, mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.query)}` }));

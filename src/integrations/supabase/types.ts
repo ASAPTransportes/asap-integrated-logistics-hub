@@ -14,7 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          created_at: string
+          details: NonNullable<Json>
+          email: string
+          id: string
+          kind: string
+          message: string
+          name: string
+          phone: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details: NonNullable<Json>
+          email: string
+          id?: string
+          kind: string
+          message: string
+          name: string
+          phone: string
+        }
+        Update: {
+          created_at?: string
+          details?: NonNullable<Json>
+          email?: string
+          id?: string
+          kind?: string
+          message?: string
+          name?: string
+          phone?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

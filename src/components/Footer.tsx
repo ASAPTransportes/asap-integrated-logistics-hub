@@ -1,7 +1,7 @@
 import QuoteLink from "@/components/QuoteLink";
 import { MapPin, Phone, Mail, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { company } from "@/lib/company";
+import { company, companyLocations } from "@/lib/company";
 import logo from "@/assets/logo-asaptransportes.png";
 import { openCookieSettings } from "@/components/CookieConsent";
 
@@ -21,7 +21,7 @@ const Footer = () => {
           <div>
             <a href="/" className="mb-5 inline-block rounded bg-primary-foreground p-3"><img src={logo} alt="ASAP Transportes" className="h-11 w-auto" /></a>
             <p className="mb-5 max-w-md text-sm leading-relaxed text-primary-foreground/80">Mais de 20 anos de experiência em transporte rodoviário e soluções logísticas, com segurança e cuidado em cada operação.</p>
-            <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm leading-relaxed text-primary-foreground/80 hover:text-primary-foreground"><MapPin className="mt-1 h-4 w-4 shrink-0 text-accent" /><span>{company.address}<br />{company.addressDetail}</span></a>
+            {companyLocations.map(location => <a key={location.id} href={location.mapsUrl} target="_blank" rel="noopener noreferrer" className="mb-4 flex items-start gap-3 text-sm leading-relaxed text-primary-foreground/80 hover:text-primary-foreground"><MapPin className="mt-1 h-4 w-4 shrink-0 text-accent" /><span><strong className="block text-primary-foreground">{location.title}</strong>{location.address}<br />{location.detail}</span></a>)}
           </div>
           <div><h3 className="mb-5 text-base text-primary-foreground">Links rápidos</h3><ul className="space-y-3">{quickLinks.map(link => <li key={link.label}><Link to={link.href} className="text-sm text-primary-foreground/80 hover:text-accent">{link.label}</Link></li>)}</ul></div>
           <div><h3 className="mb-5 text-base text-primary-foreground">Fale com a ASAP Transportes</h3>

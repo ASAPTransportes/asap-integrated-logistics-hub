@@ -1,11 +1,11 @@
 # Atualização institucional e canais de contato
 - [ ] Criar menu A empresa com Sobre nós e Nossa história usando o anexo
 - [ ] Mostrar escritório e pátio em todos os blocos de endereço
-- [ ] Incluir Google Maps na página Contato
+- [ ] Manter links Google Maps para as duas unidades — confirmado pelo usuário
 - [ ] Adicionar Área do cliente no cabeçalho
 - [ ] Destacar AEO no cabeçalho e páginas institucionais
 - [ ] Diagnosticar e corrigir impedimento no orçamento
-- [ ] Criar formulários Como estou dirigindo e Seja um fornecedor — aguarda destino de recebimento
+- [ ] Criar formulários Como estou dirigindo e Seja um fornecedor — destino queila@asaptransportes.com.br; envio automático aguarda domínio de e-mail
 - [ ] Conferir menus, páginas e formulários no computador e celular
 
 # Roadmap

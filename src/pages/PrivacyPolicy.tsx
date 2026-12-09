@@ -30,7 +30,7 @@ const PrivacyPolicy = () => (
 
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="mx-auto max-w-4xl">
-          <p className="mb-8 text-sm text-muted-foreground">Última atualização: 30 de novembro de 2026.</p>
+          <p className="mb-8 text-sm text-muted-foreground">Última atualização: 9 de dezembro de 2026.</p>
 
           <section aria-labelledby="privacidade-controladora" className="mb-10">
             <h2 id="privacidade-controladora" className="mb-4 text-2xl">1. Quem responde pelos dados</h2>
@@ -43,7 +43,7 @@ const PrivacyPolicy = () => (
           <section aria-labelledby="privacidade-contato" className="mb-10">
             <h2 id="privacidade-contato" className="mb-4 text-2xl">2. Dados que você decide enviar</h2>
             <p className="mb-4 leading-relaxed text-muted-foreground">
-              O formulário de contato e orçamento solicita nome, empresa, e-mail e WhatsApp. Esses dados são enviados ao Brevo, fornecedor utilizado pela ASAP para receber solicitações de atendimento. Após o envio, você pode abrir o WhatsApp com uma mensagem contendo seus dados ou aguardar nosso contato. O site não possui cadastro nem login. Também podemos receber informações que você decidir enviar por telefone, e-mail, redes sociais ou em candidaturas.
+              O formulário de contato e orçamento solicita nome, empresa, e-mail e WhatsApp. Esses dados são enviados ao Brevo, fornecedor utilizado pela ASAP para receber solicitações de atendimento. Após o envio, você pode abrir o WhatsApp com uma mensagem contendo seus dados ou aguardar nosso contato. Os canais “Como estou dirigindo” e “Seja um fornecedor” registram nome, e-mail, telefone e mensagem no Lovable Cloud, com acesso restrito. Relatos incluem placa, local e data do ocorrido; propostas incluem empresa e produtos ou serviços. Você também pode encaminhar o conteúdo pelo seu aplicativo de e-mail para queila@asaptransportes.com.br. O site não possui cadastro nem login; a Área do cliente leva a um sistema externo. Também podemos receber informações que você decidir enviar por telefone, e-mail, redes sociais ou em candidaturas.
             </p>
             <p className="leading-relaxed text-muted-foreground">
               Usamos essas informações para responder à solicitação, preparar propostas, prestar atendimento, manter registros da relação comercial ou avaliar candidaturas. O preenchimento não autoriza automaticamente o envio de publicidade. O conteúdo também passa pelos fornecedores do canal escolhido, como o Brevo, sua operadora, provedor de e-mail ou plataforma de mensagens. Consulte a <a className="font-semibold text-primary underline underline-offset-4" href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">política de privacidade do Brevo</a>.

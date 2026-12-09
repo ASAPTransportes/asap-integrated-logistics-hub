@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link, useLocation } from "react-router-dom";
 import { company, transportServices, terminalServices } from "@/lib/company";
+import aeoMark from "@/assets/aeo-operador-economico-autorizado-qualificado.png.asset.json";
 import logo from "@/assets/logo-asaptransportes.png";
 import { terminalServicePaths } from "@/lib/service-content";
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
@@ -13,10 +14,12 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const [mobileCompanyOpen, setMobileCompanyOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileContactOpen, setMobileContactOpen] = useState(false);
   const location = useLocation();
-  const closeMenus = () => { setIsMenuOpen(false); setServicesOpen(false); setMobileServicesOpen(false); setContactOpen(false); setMobileContactOpen(false); };
+  const closeMenus = () => { setIsMenuOpen(false); setServicesOpen(false); setMobileServicesOpen(false); setContactOpen(false); setMobileContactOpen(false); setCompanyOpen(false); setMobileCompanyOpen(false); };
   useEffect(() => { closeMenus(); }, [location.pathname]);
   useEffect(() => {
     const onEscape = (event: KeyboardEvent) => { if (event.key === "Escape") closeMenus(); };
@@ -31,6 +34,7 @@ const Header = () => {
         <div className="container mx-auto flex h-full items-center justify-between px-4 text-[11px]">
           <span>20 anos conectando operações e destinos</span>
           <div className="flex items-center gap-4">
+            <a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">Área do cliente <ArrowUpRight className="h-3 w-3" /></a>
             <a href="tel:1332161600" className="flex items-center gap-1.5"><Phone className="h-3 w-3 text-accent" />(13) 3216-1600</a>
             <a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram className="h-3.5 w-3.5" /></a>
             <a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin className="h-3.5 w-3.5" /></a>
@@ -42,8 +46,12 @@ const Header = () => {
           <img src={logo} alt="ASAP Transportes" className="h-11 w-auto md:h-14" />
           <span className="hidden border-l border-border pl-3 text-xs font-medium leading-relaxed text-muted-foreground 2xl:block">Transporte &<br />Logística integrada</span>
         </Link>
-        <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
-          {navLinks.slice(0, 2).map(link => <Button key={link.label} variant="ghost" className={`px-3 ${activeClass(link.href)}`} asChild><Link to={link.href}>{link.label}</Link></Button>)}
+        <nav aria-label="Navegação principal" className="hidden items-center gap-1 xl:flex">
+          {navLinks.slice(0, 1).map(link => <Button key={link.label} variant="ghost" className={`px-3 ${activeClass(link.href)}`} asChild><Link to={link.href}>{link.label}</Link></Button>)}
+          <Popover open={companyOpen} onOpenChange={setCompanyOpen}>
+            <PopoverTrigger asChild><Button variant="ghost" className={`px-3 ${location.pathname.startsWith("/a-empresa") ? "text-primary" : "text-muted-foreground"}`}>A empresa <ChevronDown /></Button></PopoverTrigger>
+            <PopoverContent align="start" className="w-56 p-2">{[{ label: "Sobre nós", href: "/a-empresa" }, { label: "Nossa história", href: "/a-empresa/nossa-historia" }].map(item => <Button key={item.href} variant="ghost" className="w-full justify-between" asChild><Link to={item.href} onClick={closeMenus}>{item.label}<ArrowUpRight /></Link></Button>)}</PopoverContent>
+          </Popover>
           <Popover open={servicesOpen} onOpenChange={setServicesOpen}>
             <div className="flex items-center rounded-md bg-muted/60">
               <PopoverTrigger asChild><Button variant="ghost" className={`rounded-r-none px-3 ${location.pathname.startsWith("/servicos") ? "text-primary" : "text-muted-foreground"}`}>Serviços</Button></PopoverTrigger>
@@ -59,26 +67,32 @@ const Header = () => {
           {navLinks.slice(2).map(link => <Button key={link.label} variant="ghost" className={`px-3 ${activeClass(link.href)}`} asChild><Link to={link.href}>{link.label}</Link></Button>)}
           <Popover open={contactOpen} onOpenChange={setContactOpen}>
             <PopoverTrigger asChild><Button variant="ghost" className={`px-3 ${["/carreiras", "/contato"].includes(location.pathname) ? "text-primary" : "text-muted-foreground"}`}>Fale Conosco <ChevronDown className={contactOpen ? "rotate-180" : ""} /></Button></PopoverTrigger>
-            <PopoverContent align="end" className="w-56 p-2" onOpenAutoFocus={event => event.preventDefault()}>
+            <PopoverContent align="end" className="w-64 p-2" onOpenAutoFocus={event => event.preventDefault()}>
               <Button variant="ghost" className="w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>Carreiras <ArrowUpRight /></Link></Button>
               <Button variant="ghost" className="w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>Contato <ArrowUpRight /></Link></Button>
+              <Button variant="ghost" className="w-full justify-between" asChild><Link to="/como-estou-dirigindo" onClick={closeMenus}>Como estou dirigindo <ArrowUpRight /></Link></Button>
+              <Button variant="ghost" className="w-full justify-between" asChild><Link to="/seja-um-fornecedor" onClick={closeMenus}>Seja um fornecedor <ArrowUpRight /></Link></Button>
             </PopoverContent>
           </Popover>
         </nav>
         <div className="flex items-center gap-2">
+          <img src={aeoMark.url} alt="AEO Qualificado" className="h-9 w-14 object-contain md:h-11 md:w-16" />
           <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" aria-label="Abrir menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>
-            <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md lg:hidden">
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 xl:hidden" aria-label="Abrir menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>
+            <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md xl:hidden">
               <div className="flex h-20 shrink-0 items-center border-b border-border px-5"><Link to="/" onClick={closeMenus} aria-label="ASAP Transportes — início"><img src={logo} alt="ASAP Transportes" className="h-12 w-auto" /></Link></div>
               <SheetTitle className="sr-only">Menu da ASAP Transportes</SheetTitle><SheetDescription className="sr-only">Páginas, serviços e canais de contato.</SheetDescription>
               <nav id="mobile-menu" aria-label="Navegação no celular" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
-                {navLinks.slice(0, 2).map(link => <Button key={link.label} variant="ghost" className={`mb-1 h-12 w-full justify-between px-3 text-base ${activeClass(link.href)}`} asChild><Link to={link.href} onClick={closeMenus} aria-current={location.pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight className="h-4 w-4 opacity-50" /></Link></Button>)}
+                {navLinks.slice(0, 1).map(link => <Button key={link.label} variant="ghost" className={`mb-1 h-12 w-full justify-between px-3 text-base ${activeClass(link.href)}`} asChild><Link to={link.href} onClick={closeMenus} aria-current={location.pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight className="h-4 w-4 opacity-50" /></Link></Button>)}
+                <Button variant="ghost" className="mb-1 h-12 w-full justify-between px-3 text-base" onClick={() => setMobileCompanyOpen(!mobileCompanyOpen)} aria-expanded={mobileCompanyOpen}>A empresa<ChevronDown /></Button>
+                {mobileCompanyOpen && <div className="mb-3 bg-muted p-2">{[{ label: "Sobre nós", href: "/a-empresa" }, { label: "Nossa história", href: "/a-empresa/nossa-historia" }].map(item => <Button key={item.href} variant="ghost" className="h-12 w-full justify-start" asChild><Link to={item.href} onClick={closeMenus}>{item.label}</Link></Button>)}</div>}
                 <Button variant="ghost" className="mb-1 h-12 w-full justify-between px-3 text-base" onClick={() => { setMobileServicesOpen(!mobileServicesOpen); setMobileContactOpen(false); }} aria-expanded={mobileServicesOpen} aria-controls="mobile-services">Serviços<ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${mobileServicesOpen ? "rotate-180" : ""}`} /></Button>
                 {mobileServicesOpen && <div id="mobile-services" className="mb-4 rounded-lg bg-muted p-3"><p className="mb-2 flex items-center gap-2 rounded-md bg-primary p-3 text-sm font-bold text-primary-foreground"><Truck className="h-5 w-5 text-accent" />Transporte</p>{transportServices.map(service => <Button key={service.value} variant="ghost" className="h-auto min-h-11 w-full justify-start whitespace-normal px-3 py-3 text-left text-sm" asChild><Link to={`/servicos/${service.value}`} onClick={closeMenus}>{service.value === "dta" ? "DTA" : service.label}</Link></Button>)}<p className="mb-2 mt-3 flex items-center gap-2 border-t border-border px-3 pt-4 text-sm font-bold text-primary"><Container className="h-5 w-5" />Serviços de Terminal</p>{terminalServices.map(service => <Button key={service.value} variant="ghost" className="h-auto min-h-11 w-full justify-start whitespace-normal px-3 py-3 text-left text-sm" asChild><Link to={terminalServicePaths[service.value]} onClick={closeMenus}>{service.label}</Link></Button>)}<Button variant="default" className="mt-3 h-11 w-full" asChild><Link to="/servicos" onClick={closeMenus}>Todos os serviços <ArrowUpRight /></Link></Button></div>}
                 {navLinks.slice(2).map(link => <Button key={link.label} variant="ghost" className={`mb-1 h-12 w-full justify-between px-3 text-base ${activeClass(link.href)}`} asChild><Link to={link.href} onClick={closeMenus} aria-current={location.pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight className="h-4 w-4 opacity-50" /></Link></Button>)}
                 <Button variant="ghost" className="h-12 w-full justify-between px-3 text-base" aria-expanded={mobileContactOpen} aria-controls="mobile-contact" onClick={() => { setMobileContactOpen(!mobileContactOpen); setMobileServicesOpen(false); }}>Fale Conosco <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${mobileContactOpen ? "rotate-180" : ""}`} /></Button>
-                {mobileContactOpen && <div id="mobile-contact" className="mt-2 rounded-lg bg-muted p-2"><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>Carreiras<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>Contato<ArrowUpRight /></Link></Button></div>}
+                {mobileContactOpen && <div id="mobile-contact" className="mt-2 rounded-lg bg-muted p-2"><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>Carreiras<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>Contato<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/como-estou-dirigindo" onClick={closeMenus}>Como estou dirigindo<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/seja-um-fornecedor" onClick={closeMenus}>Seja um fornecedor<ArrowUpRight /></Link></Button></div>}
+                <Button variant="outline" className="mt-4 h-12 w-full justify-between" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">Área do cliente<ArrowUpRight /></a></Button>
               </nav>
               <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{company.phone}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin /></a></Button></div></div></div>
             </SheetContent>

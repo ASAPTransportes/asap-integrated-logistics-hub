@@ -11,6 +11,8 @@ import News from "./pages/News";
 import NewsArticle from "./pages/NewsArticle";
 import Careers from "./pages/Careers";
 import Contact from "./pages/Contact";
+import CompanyHistory from "./pages/CompanyHistory";
+import ContactChannel from "./pages/ContactChannel";
 import Company from "./pages/Company";
 import ScrollToTop from "./components/ScrollToTop";
 import { HelmetProvider } from "react-helmet-async";
@@ -49,6 +51,9 @@ const App = () => (
           <Route path="/contato" element={<Contact />} />
           <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
           <Route path="/a-empresa" element={<Company />} />
+          <Route path="/a-empresa/nossa-historia" element={<CompanyHistory />} />
+          <Route path="/como-estou-dirigindo" element={<ContactChannel key="driving" kind="driving" />} />
+          <Route path="/seja-um-fornecedor" element={<ContactChannel key="supplier" kind="supplier" />} />
           <Route path="/noticias" element={<News />} />
           <Route path="/noticias/:slug" element={<NewsArticle />} />
 
