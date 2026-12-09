@@ -216,3 +216,7 @@
 - [x] Criar aviso discreto para aceitar, recusar, configurar ou abrir a política
 - [x] Ligar as escolhas ao Controle de Consentimento e permitir revisão pelo rodapé
 - [x] Testar escolhas, privacidade, navegação e apresentação no computador e celular
+
+## Segurança do site publicado
+- [ ] Remover o script de redirecionamento encontrado no site publicado: ele abre um link encurtado externo para visitantes no celular e não faz parte do projeto
+- [ ] Revisar `index.html` e `.htaccess` no painel da KingHost e trocar as senhas de acesso por FTP

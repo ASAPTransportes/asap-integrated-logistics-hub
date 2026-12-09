@@ -17,6 +17,16 @@ Para reenviar manualmente: **Actions → Publicar na KingHost → Run workflow**
 
 Depois de publicar, abra o domínio e uma página interna diretamente (por exemplo `/a-empresa`), atualize a página e confira imagens e navegação.
 
+## Verificação de segurança no site publicado
+
+Em 9 de dezembro de 2026 foi encontrado no site publicado um script de redirecionamento que **não faz parte do projeto**: ele abre um link encurtado externo (`ushort.company`) para quem acessa pelo celular ou por tela de toque. O arquivo gerado pela compilação do projeto não contém esse script, então ele foi acrescentado fora do envio — no arquivo do servidor ou por regra do próprio servidor.
+
+Antes de publicar de novo:
+
+1. Abra o gerenciador de arquivos da KingHost e confira `index.html` e `.htaccess` na pasta pública, comparando com o `index.html` gerado pela compilação.
+2. Troque a senha do acesso por FTP usado nesta publicação.
+3. Depois de publicar, abra o site pelo celular e confirme que o redirecionamento desapareceu.
+
 ## Notas
 
 - As 40 fotos e marcas têm cópias em `public/media/`; o Vite resolve os ponteiros para `/media/` e inclui esses arquivos em `dist/`. A KingHost não depende dos endereços internos de imagens do Lovable. Ao adicionar ou substituir um ponteiro, inclua sua cópia de publicação; os testes interrompem o envio se faltar algum arquivo.
