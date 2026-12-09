@@ -220,3 +220,8 @@
 ## Segurança do site publicado
 - [ ] Remover o script de redirecionamento encontrado no site publicado: ele abre um link encurtado externo para visitantes no celular e não faz parte do projeto
 - [ ] Revisar `index.html` e `.htaccess` no painel da KingHost e trocar as senhas de acesso por FTP
+
+## Formulário de condução enviado
+- [x] Substituir o formulário de “Como estou dirigindo” pelos campos e destino Brevo do anexo, mantendo fornecedores e orçamentos separados
+- [x] Verificar envio e rejeição com respostas Brevo simuladas, apresentação no computador e celular e disponibilidade do formulário original (HTTP 200)
+- [ ] Confirmar recebimento real no Brevo após um envio do responsável (não realizado com dados fictícios)
