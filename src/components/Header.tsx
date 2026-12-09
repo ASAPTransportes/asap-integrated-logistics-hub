@@ -42,10 +42,13 @@ const Header = () => {
         </div>
       </div>
       <div className="container mx-auto flex h-[72px] items-center justify-between gap-3 px-4 md:h-[84px]">
-        <Link to="/" onClick={closeMenus} aria-label="ASAP Transportes — início" className="flex shrink-0 items-center gap-3">
-          <img src={logo} alt="ASAP Transportes" className="h-11 w-auto md:h-14" />
-          <span className="hidden border-l border-border pl-3 text-xs font-medium leading-relaxed text-muted-foreground 2xl:block">Transporte &<br />Logística integrada</span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
+          <Link to="/" onClick={closeMenus} aria-label="ASAP Transportes — início" className="flex shrink-0 items-center gap-3">
+            <img src={logo} alt="ASAP Transportes" className="h-11 w-auto md:h-14" />
+            <span className="hidden border-l border-border pl-3 text-xs font-medium leading-relaxed text-muted-foreground 2xl:block">Transporte &<br />Logística integrada</span>
+          </Link>
+          <img src={aeoMark.url} alt="AEO Qualificado" className="h-14 w-24 object-contain md:h-16 md:w-28" />
+        </div>
         <nav aria-label="Navegação principal" className="hidden items-center gap-1 xl:flex">
           {navLinks.slice(0, 1).map(link => <Button key={link.label} variant="ghost" className={`px-3 ${activeClass(link.href)}`} asChild><Link to={link.href}>{link.label}</Link></Button>)}
           <Popover open={companyOpen} onOpenChange={setCompanyOpen}>
@@ -76,7 +79,6 @@ const Header = () => {
           </Popover>
         </nav>
         <div className="flex items-center gap-2">
-          <img src={aeoMark.url} alt="AEO Qualificado" className="h-9 w-14 object-contain md:h-11 md:w-16" />
           <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 xl:hidden" aria-label="Abrir menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>

@@ -1,12 +1,13 @@
 # Atualização institucional e canais de contato
-- [ ] Criar menu A empresa com Sobre nós e Nossa história usando o anexo
-- [ ] Mostrar escritório e pátio em todos os blocos de endereço
-- [ ] Manter links Google Maps para as duas unidades — confirmado pelo usuário
-- [ ] Adicionar Área do cliente no cabeçalho
-- [ ] Destacar AEO no cabeçalho e páginas institucionais
-- [ ] Diagnosticar e corrigir impedimento no orçamento
-- [ ] Criar formulários Como estou dirigindo e Seja um fornecedor — destino queila@asaptransportes.com.br; envio automático aguarda domínio de e-mail
-- [ ] Conferir menus, páginas e formulários no computador e celular
+- [x] Ampliar o selo AEO no cabeçalho e posicioná-lo ao lado do logo ASAP
+- [x] Criar menu A empresa com Sobre nós e Nossa história usando o anexo
+- [x] Mostrar escritório e pátio em todos os blocos de endereço
+- [x] Manter links Google Maps para as duas unidades — confirmado pelo usuário
+- [x] Adicionar Área do cliente no cabeçalho
+- [x] Destacar AEO no cabeçalho e páginas institucionais
+- [x] Diagnosticar e corrigir impedimento no orçamento
+- [x] Criar formulários Como estou dirigindo e Seja um fornecedor — destino queila@asaptransportes.com.br; envio automático aguarda domínio de e-mail
+- [x] Conferir menus, páginas e formulários no computador e celular
 
 # Roadmap
 
@@ -27,10 +28,10 @@
 - [x] Conferir botão e abertura do formulário no computador e celular
 
 ## Formulário Brevo nos botões de orçamento
-- [ ] Abrir um único formulário em janela pelos botões de orçamento e WhatsApp
-- [ ] Enviar ao Brevo e oferecer WhatsApp ou aguardar contato somente após confirmação
-- [ ] Deixar o botão flutuante azul com texto branco e atualizar privacidade
-- [ ] Testar envio, falhas e apresentação no computador e celular
+- [x] Abrir um único formulário em janela pelos botões de orçamento e WhatsApp
+- [x] Enviar ao Brevo e oferecer WhatsApp ou aguardar contato somente após confirmação
+- [x] Deixar o botão flutuante azul com texto branco e atualizar privacidade
+- [x] Testar envio, falhas e apresentação no computador e celular
 - [ ] Confirmar chegada do contato na conta Brevo — depende de acesso do proprietário
 
 ## Refinamento no celular
