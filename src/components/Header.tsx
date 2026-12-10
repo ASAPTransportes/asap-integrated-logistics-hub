@@ -1,6 +1,6 @@
 import QuoteLink from "@/components/QuoteLink";
 import { useEffect, useState } from "react";
-import { Menu, Phone, ChevronDown, ArrowUpRight, Instagram, Linkedin, Truck, Container } from "lucide-react";
+import { Menu, Phone, ChevronDown, ArrowUpRight, Instagram, Linkedin, Facebook, Truck, Container } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link, useLocation } from "react-router-dom";
@@ -36,6 +36,7 @@ const Header = () => {
           <div className="flex items-center gap-4">
             <a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">Área do cliente <ArrowUpRight className="h-3 w-3" /></a>
             <a href="tel:1332161600" className="flex items-center gap-1.5"><Phone className="h-3 w-3 text-accent" />(13) 3216-1600</a>
+            <a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook da ASAP Transportes"><Facebook className="h-3.5 w-3.5" /></a>
             <a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram className="h-3.5 w-3.5" /></a>
             <a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin className="h-3.5 w-3.5" /></a>
           </div>
@@ -79,7 +80,7 @@ const Header = () => {
           </Popover>
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="outline" className="hidden lg:inline-flex" asChild><a href={company.clientAreaLoginUrl} target="_blank" rel="noopener noreferrer">Área do cliente <ArrowUpRight /></a></Button>
+          <Button variant="outline" className="hidden lg:inline-flex" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">Área do cliente <ArrowUpRight /></a></Button>
           <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 xl:hidden" aria-label="Abrir menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>
@@ -96,7 +97,7 @@ const Header = () => {
                 <Button variant="ghost" className="h-12 w-full justify-between px-3 text-base" aria-expanded={mobileContactOpen} aria-controls="mobile-contact" onClick={() => { setMobileContactOpen(!mobileContactOpen); setMobileServicesOpen(false); }}>Fale Conosco <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${mobileContactOpen ? "rotate-180" : ""}`} /></Button>
                 {mobileContactOpen && <div id="mobile-contact" className="mt-2 rounded-lg bg-muted p-2"><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>Carreiras<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>Contato<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/como-estou-dirigindo" onClick={closeMenus}>Como estou dirigindo<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/seja-um-fornecedor" onClick={closeMenus}>Seja um fornecedor<ArrowUpRight /></Link></Button></div>}
               </nav>
-              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button><Button variant="outline" className="mt-2 h-12 w-full" asChild><a href={company.clientAreaLoginUrl} target="_blank" rel="noopener noreferrer">Área do cliente <ArrowUpRight /></a></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{company.phone}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin /></a></Button></div></div></div>
+              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><QuoteLink onClick={closeMenus}>Faça um Orçamento <ArrowUpRight /></QuoteLink></Button><Button variant="outline" className="mt-2 h-12 w-full" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">Área do cliente <ArrowUpRight /></a></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{company.phone}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook da ASAP Transportes"><Facebook /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da ASAP Transportes"><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ASAP Transportes"><Linkedin /></a></Button></div></div></div>
             </SheetContent>
           </Sheet>
         </div>

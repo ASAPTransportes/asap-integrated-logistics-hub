@@ -1,5 +1,5 @@
 import QuoteLink from "@/components/QuoteLink";
-import { MapPin, Phone, Mail, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { company, companyLocations } from "@/lib/company";
 import logo from "@/assets/logo-asaptransportes.png";
@@ -31,6 +31,7 @@ const Footer = () => {
               <a href="mailto:comercial@asaptransportes.com.br" className="flex items-start gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span className="break-all">comercial@asaptransportes.com.br</span></a>
             </div>
             <div className="mt-6 flex flex-wrap gap-5">
+              <a href={company.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-accent"><Facebook className="h-4 w-4" />Facebook<ArrowUpRight className="h-3 w-3" /></a>
               <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-accent"><Instagram className="h-4 w-4" />Instagram<ArrowUpRight className="h-3 w-3" /></a>
               <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-accent"><Linkedin className="h-4 w-4" />LinkedIn<ArrowUpRight className="h-3 w-3" /></a>
             </div>

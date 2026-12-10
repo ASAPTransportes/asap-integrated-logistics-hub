@@ -14,11 +14,22 @@ describe("botão Área do cliente no cabeçalho", () => {
     window.history.pushState({}, "", "/");
     const view = render(<App />);
     const header = screen.getByRole("banner");
-    const area = loginLink(header);
-    expect(area).toBeDefined();
-    expect(area).toHaveAttribute("target", "_blank");
     const quote = within(header).getByRole("link", { name: /Faça um Orçamento/ });
+    const area = quote.previousElementSibling as HTMLElement | null;
+    expect(area).not.toBeNull();
+    expect(area).toHaveAttribute("href", LOGIN_URL);
+    expect(area).toHaveAttribute("target", "_blank");
     expect(area!.parentElement).toBe(quote.parentElement);
+    view.unmount();
+  });
+
+  it("aponta todos os acessos do cabeçalho para o login", () => {
+    window.history.pushState({}, "", "/");
+    const view = render(<App />);
+    const header = screen.getByRole("banner");
+    const system = within(header).getAllByRole("link").filter(link => (link.getAttribute("href") ?? "").includes("sistema.asaptransportes.com.br"));
+    expect(system.length).toBeGreaterThan(1);
+    system.forEach(link => expect(link).toHaveAttribute("href", LOGIN_URL));
     view.unmount();
   });
 

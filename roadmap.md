@@ -230,4 +230,7 @@
 
 ## Botão Área do cliente no cabeçalho
 - [x] Criar botão Área do cliente ao lado de Faça um Orçamento apontando para o login do sistema
-- [ ] Confirmar se o atalho antigo da barra fina (agenda de cargas) permanece ou passa a apontar para o login
+- [x] Unificar o atalho da barra fina do topo no login do sistema
+
+## Facebook nas redes sociais
+- [x] Incluir https://www.facebook.com/asaptransportes em todos os pontos com redes sociais (cabeçalho, menu do celular, rodapé, contato e política de privacidade)

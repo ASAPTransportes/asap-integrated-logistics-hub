@@ -93,7 +93,7 @@ const PrivacyPolicy = () => (
           <section aria-labelledby="privacidade-externos" className="mb-10">
             <h2 id="privacidade-externos" className="mb-4 text-2xl">7. Links para serviços externos</h2>
             <p className="leading-relaxed text-muted-foreground">
-              Os links de WhatsApp e Instagram levam a serviços da Meta; o LinkedIn pertence à Microsoft; e o endereço abre no Google Maps. Ao clicar, esses serviços podem receber seu endereço IP, dados do dispositivo e a página ou conta acessada, além de usar seus próprios cookies, conforme as políticas deles. Nenhum conteúdo dessas plataformas é incorporado automaticamente a este site.
+              Os links de WhatsApp, Instagram e Facebook levam a serviços da Meta; o LinkedIn pertence à Microsoft; e o endereço abre no Google Maps. Ao clicar, esses serviços podem receber seu endereço IP, dados do dispositivo e a página ou conta acessada, além de usar seus próprios cookies, conforme as políticas deles. Nenhum conteúdo dessas plataformas é incorporado automaticamente a este site.
             </p>
           </section>
 

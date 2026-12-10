@@ -9,6 +9,7 @@ export const company = {
   addressDetail: "José Menino, Santos-SP | CEP: 11065-201",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Wilson,+151,+José+Menino,+Santos-SP,+11065-201",
   instagram: "https://www.instagram.com/asaptransportes/",
+  facebook: "https://www.facebook.com/asaptransportes",
   linkedin: "https://www.linkedin.com/company/asaptransporte",
   whatsapp: "5513997878569",
   phone: "(13) 3216-1600",
@@ -16,8 +17,7 @@ export const company = {
   whatsappDisplay: "(13) 99787-8569",
   email: "comercial@asaptransportes.com.br",
   contactFormsEmail: "queila@asaptransportes.com.br",
-  clientAreaUrl: "https://sistema.asaptransportes.com.br/cargas/agenda-2",
-  clientAreaLoginUrl: "https://sistema.asaptransportes.com.br/login",
+  clientAreaUrl: "https://sistema.asaptransportes.com.br/login",
   recruitmentEmail: "recrutamento@asaptransportes.com.br",
 };
 

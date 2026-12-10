@@ -1,6 +1,6 @@
 import QuoteLink from "@/components/QuoteLink";
 import { Helmet } from "react-helmet-async";
-import { Phone, Mail, Linkedin, Instagram, ArrowUpRight, MapPin, BriefcaseBusiness } from "lucide-react";
+import { Phone, Mail, Linkedin, Instagram, Facebook, ArrowUpRight, MapPin, BriefcaseBusiness } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteBlock from "@/components/QuoteBlock";
@@ -15,6 +15,7 @@ const contacts = [
   { title: "Telefone", value: company.phone, url: company.phoneUrl, icon: Phone },
   { title: "WhatsApp", value: company.whatsappDisplay, url: whatsappUrl, icon: Phone },
   { title: "E-mail", value: company.email, url: `mailto:${company.email}`, icon: Mail },
+  { title: "Facebook", value: "ASAP Transportes", url: company.facebook, icon: Facebook },
   { title: "LinkedIn", value: "ASAP Transportes", url: company.linkedin, icon: Linkedin },
   { title: "Instagram", value: "@asaptransportes", url: company.instagram, icon: Instagram },
 ];

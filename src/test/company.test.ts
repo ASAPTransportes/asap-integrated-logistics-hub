@@ -14,6 +14,7 @@ describe("company service coverage", () => {
   });
   it("uses the supplied social profiles", () => {
     expect(company.instagram).toBe("https://www.instagram.com/asaptransportes/");
+    expect(company.facebook).toBe("https://www.facebook.com/asaptransportes");
     expect(company.linkedin).toBe("https://www.linkedin.com/company/asaptransporte");
   });
   it("sends name, surname, email, company and multiple services to WhatsApp", () => {
