@@ -32,7 +32,5 @@
 - Use one global QuoteDialog with Brevo acknowledgement before choices to prevent false lead success.
 
 - Keep company history in a dedicated editorial data module and share CompanyMenu across institutional pages so the existing About URL remains stable.
-- Share public supplier-contact validation between browser and its dedicated Cloud function; only server-side service-role inserts access the private submissions table, with no visitor reads.
-- Do not claim automatic email delivery for supplier contacts until a sender domain is configured; offer an explicitly user-sent email link after confirmed storage instead.
 
-- Keep the driving report in its own form with the supplied Brevo field names and acknowledgement checks, so supplier submissions and quote delivery remain independent.
+- Keep driving reports and supplier proposals in separate Brevo forms (`driving-report.ts`, `supplier-form.ts`) with the supplied field names and acknowledgement checks, so each channel and quote delivery stay independent.

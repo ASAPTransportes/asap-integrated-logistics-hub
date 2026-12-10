@@ -56,7 +56,7 @@
     --white: 0 0% 100%;
 
     --photo-foreground: 0 0% 100%;
-    --photo-ink: 231 62% 13%;
+    --photo-ink: 231 68% 22%;
     --home-photo-overlay: linear-gradient(90deg, hsl(var(--photo-ink) / 0.9) 0%, hsl(var(--photo-ink) / 0.8) 45%, hsl(var(--photo-ink) / 0.65) 65%, hsl(var(--photo-ink) / 0.3) 100%);
     --photo-controls-overlay: linear-gradient(0deg, hsl(var(--photo-ink) / 0.85), transparent);
     --service-overlay: linear-gradient(180deg, hsl(var(--photo-ink) / 0.18) 0%, hsl(var(--photo-ink) / 0.65) 35%, hsl(var(--photo-ink) / 0.86) 60%, hsl(var(--photo-ink) / 0.96) 100%);

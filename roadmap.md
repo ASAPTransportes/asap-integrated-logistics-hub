@@ -225,3 +225,5 @@
 - [x] Substituir o formulário de “Como estou dirigindo” pelos campos e destino Brevo do anexo, mantendo fornecedores e orçamentos separados
 - [x] Verificar envio e rejeição com respostas Brevo simuladas, apresentação no computador e celular e disponibilidade do formulário original (HTTP 200)
 - [ ] Confirmar recebimento real no Brevo após um envio do responsável (não realizado com dados fictícios)
+- [x] Substituir o formulário de “Seja um fornecedor” pelos campos e destino Brevo do anexo (nome, telefone, e-mail, produto)
+- [x] Clarear o azul da máscara do primeiro bloco para ficar próximo do azul padrão
