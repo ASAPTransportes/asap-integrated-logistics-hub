@@ -21,6 +21,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CookieConsent from "./components/CookieConsent";
 import QuoteDialog from "./components/QuoteDialog";
 import { serviceContent } from "./lib/service-content";
+import LanguageProvider, { useLanguage } from "./components/LanguageProvider";
 
 // Service Pages
 
@@ -31,7 +32,9 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
   return <div key={pathname} className="page-transition">{children}</div>;
 };
 
-const App = () => (
+const AppContent = () => {
+  useLanguage();
+  return (
   <HelmetProvider>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -67,6 +70,9 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
   </HelmetProvider>
-);
+  );
+};
+
+const App = () => <LanguageProvider><AppContent /></LanguageProvider>;
 
 export default App;

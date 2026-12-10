@@ -1,3 +1,4 @@
+import { getLanguage, t } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 
 interface StatCounterProps {
@@ -7,7 +8,7 @@ interface StatCounterProps {
   duration?: number;
 }
 
-const formatNumber = (n: number) => n.toLocaleString("pt-BR");
+const formatNumber = (n: number) => n.toLocaleString(getLanguage());
 
 const StatCounter = ({ value, label, suffix = "", duration = 1400 }: StatCounterProps) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -37,8 +38,8 @@ const StatCounter = ({ value, label, suffix = "", duration = 1400 }: StatCounter
 
   return (
     <div ref={ref} className="text-center">
-      <p className="text-3xl font-bold text-accent md:text-5xl">{formatNumber(display)}{suffix}</p>
-      <p className="mt-2 text-xs leading-snug text-primary-foreground/80 md:text-sm">{label}</p>
+      <p className="text-3xl font-bold text-accent md:text-5xl">{t(formatNumber(display))}{t(suffix)}</p>
+      <p className="mt-2 text-xs leading-snug text-primary-foreground/80 md:text-sm">{t(label)}</p>
     </div>
   );
 };

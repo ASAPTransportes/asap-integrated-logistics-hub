@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { insuranceLogos, licenseAuthorities } from "@/lib/infrastructure-photos";
 
 export const credentialRollerLogos = [
@@ -7,7 +8,7 @@ export const credentialRollerLogos = [
 
 const LogoMarquee = () => (
   <section
-    aria-label="Certificações, seguro e rastreio"
+    aria-label={t("Certificações, seguro e rastreio")}
     className="w-full overflow-hidden border-y border-border/60 bg-muted py-8 md:py-10"
   >
     <div className="logo-marquee-track">
@@ -18,7 +19,7 @@ const LogoMarquee = () => (
             role="listitem"
             className="flex h-20 w-40 shrink-0 items-center justify-center rounded-lg bg-card px-5 py-3 shadow-card md:h-24 md:w-48"
           >
-            <img src={logo.url} alt={logo.alt} loading="lazy" className="max-h-12 max-w-full object-contain md:max-h-14" />
+            <img src={logo.url} alt={t(logo.alt)} loading="lazy" className="max-h-12 max-w-full object-contain md:max-h-14" />
           </div>
         ))}
       </div>

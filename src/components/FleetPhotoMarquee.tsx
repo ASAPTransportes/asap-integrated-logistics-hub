@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,13 +17,13 @@ const FleetPhotoMarquee = () => {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div role="region" aria-label="Veículos da ASAP Transportes em operação" className="relative mt-8 md:mt-10">
+    <div role="region" aria-label={t("Veículos da ASAP Transportes em operação")} className="relative mt-8 md:mt-10">
       <div className="mb-3 flex justify-end motion-reduce:hidden">
         <Button
           variant="outline"
           size="icon"
-          aria-label={paused ? "Retomar rolagem das fotos" : "Pausar rolagem das fotos"}
-          title={paused ? "Retomar rolagem das fotos" : "Pausar rolagem das fotos"}
+          aria-label={t(paused ? "Retomar rolagem das fotos" : "Pausar rolagem das fotos")}
+          title={t(paused ? "Retomar rolagem das fotos" : "Pausar rolagem das fotos")}
           onClick={() => setPaused((value) => !value)}
         >
           {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
@@ -33,7 +34,7 @@ const FleetPhotoMarquee = () => {
           <div className="fleet-photo-group" role="list">
             {operationPhotos.map((photo) => (
               <div key={photo.url} role="listitem" className="fleet-photo-item overflow-hidden rounded-lg">
-                <img src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="block h-auto w-full" />
+                <img src={photo.url} alt={t(photo.alt)} width={photo.width} height={photo.height} loading="lazy" className="block h-auto w-full" />
               </div>
             ))}
           </div>

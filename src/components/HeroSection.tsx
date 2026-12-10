@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import QuoteLink from "@/components/QuoteLink";
 import { useEffect, useState } from "react";
 import { Award } from "lucide-react";
@@ -120,7 +121,7 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
               <CarouselItem key={slide.label} className="h-full pl-0">
                 <img
                   src={slide.image}
-                  alt={slide.alt}
+                  alt={t(slide.alt)}
                   className="h-full w-full object-cover object-center"
                 />
               </CarouselItem>
@@ -138,26 +139,25 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
             <div className="page-hero-eyebrow hero-reveal hero-reveal-1">
               <span className="inline-flex items-center gap-2 rounded-full bg-photo-foreground/10 px-3 py-1.5 normal-case tracking-normal backdrop-blur-sm md:px-4 md:py-2">
                 <Award className="h-3 w-3 text-accent md:h-4 md:w-4" />
-                <span className="text-xs font-medium text-photo-foreground md:text-sm">+20 anos de excelência em logística</span>
+                <span className="text-xs font-medium text-photo-foreground md:text-sm">{t("+20 anos de excelência em logística")}</span>
               </span>
             </div>
 
             <h1 className="page-hero-title text-photo-foreground hero-reveal hero-reveal-2">
-              {companyPage ? "ASAP Transportes" : <>Referência no{" "}
-              <span className="text-accent">transporte rodoviário</span>{" "}
-              de cargas no Brasil</>}
+              {companyPage ? t("ASAP Transportes") : <>{t("Referência no")}{" "}
+              <span className="text-accent">{t("transporte rodoviário")}</span>{" "}{t("de cargas no Brasil")}</>}
             </h1>
 
             <p className="page-hero-lead text-photo-foreground hero-reveal hero-reveal-3">
-              {companyPage ? "Mais de 20 anos conectando operações, pessoas e destinos com planejamento e cuidado em cada etapa." : "Transporte rodoviário de cargas para todo o Brasil, com planejamento e cuidado em cada etapa."}
+              {t(companyPage ? "Mais de 20 anos conectando operações, pessoas e destinos com planejamento e cuidado em cada etapa." : "Transporte rodoviário de cargas para todo o Brasil, com planejamento e cuidado em cada etapa.")}
             </p>
 
             <div className="page-hero-actions flex-col items-start sm:flex-row hero-reveal hero-reveal-4">
               <Button variant="hero" size="lg" className="w-full sm:w-auto" asChild>
-                <QuoteLink>Faça um Orçamento</QuoteLink>
+                <QuoteLink>{t("Faça um Orçamento")}</QuoteLink>
               </Button>
               <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
-                <a href={companyPage ? "#sobre" : "#servicos"}>{companyPage ? "Conheça a empresa" : "Nossos Serviços"}</a>
+                <a href={companyPage ? "#sobre" : "#servicos"}>{t(companyPage ? "Conheça a empresa" : "Nossos Serviços")}</a>
               </Button>
             </div>
           </div>
@@ -170,7 +170,7 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
               <div className="hidden items-center gap-2 rounded-full bg-photo-foreground/10 px-3 py-1 backdrop-blur-sm md:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-photo-foreground md:text-xs">
-                  {activeSlide.label}
+                  {t(activeSlide.label)}
                 </span>
               </div>
 
@@ -180,7 +180,7 @@ const HeroSection = ({ companyPage = false }: { companyPage?: boolean }) => {
                     key={slide.label}
                     type="button"
                     onClick={() => api?.scrollTo(index)}
-                    aria-label={`Ver foto ${index + 1}: ${slide.label}`}
+                    aria-label={`${t("Ver foto")} ${index + 1}: ${t(slide.label)}`}
                     aria-current={index === selected}
                     variant="ghost"
                     className="h-11 w-7 rounded-none p-0 hover:bg-transparent sm:w-8"

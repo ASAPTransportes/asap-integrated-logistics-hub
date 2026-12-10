@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { companyLocations } from "@/lib/company";
 
@@ -30,7 +31,7 @@ const QuoteBlock = (_props: { initialService?: string }) => {
               key={contact.label}
               href={contact.href}
               target={contact.href.startsWith("http") ? "_blank" : undefined}
-              rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              rel={contact.href.startsWith("http") ? t("noopener noreferrer") : undefined}
               className="flex items-center gap-3 rounded-lg bg-muted p-3 transition-colors hover:bg-muted/80 md:p-4"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -38,14 +39,14 @@ const QuoteBlock = (_props: { initialService?: string }) => {
               </span>
               <span className="min-w-0">
                 <span className="block text-xs text-muted-foreground">
-                  {contact.label}
+                  {t(contact.label)}
                 </span>
                 <span className="block break-words text-sm font-semibold text-foreground md:text-base">
-                  {contact.value}
+                  {t(contact.value)}
                 </span>
                 {contact.detail && (
                   <span className="block text-xs text-muted-foreground">
-                    {contact.detail}
+                    {t(contact.detail)}
                   </span>
                 )}
               </span>

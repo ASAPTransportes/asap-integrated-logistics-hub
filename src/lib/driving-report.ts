@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { quoteFormSchema } from "@/lib/quote-form";
+import { submissionLocale } from "@/lib/i18n";
 
 // Public form destination from the supplied Brevo embed, not a private credential.
 export const drivingReportUrl = "https://41fbc700.sibforms.com/serve/MUIFADhVOoqDBt8tut3sEnlVkATn_ro9aAXgEBP4889mgoPiu80b8zUNGuxRe8LwQ_M4vJ9apo4JIo17czWKl5V63Vc86gTpne6AJWMsTwtvjfsANjbpleYoI-zjMLLRzM2QcDo8ugnwA727kK9m_F8Bq67OXcU7u7BhHBq9wjySaKEzWMMoMQNwpYQ_ScGJ5cItzxPLm_4_aF_q";
@@ -29,7 +30,7 @@ export async function submitDrivingReport(input: DrivingReport) {
   body.set("DATA_DA_OCORRENCIA", data.DATA_DA_OCORRENCIA.split("-").reverse().join("-"));
   body.set("SMS", `55${data.SMS}`);
   body.set("SMS__COUNTRY_CODE", "+55");
-  body.set("locale", "pt");
+  body.set("locale", submissionLocale());
   const response = await fetch(`${drivingReportUrl}?isAjax=1`, { method: "POST", body, signal: AbortSignal.timeout(20000) });
   const result = await response.json().catch(() => { throw new Error("Não foi possível confirmar o envio. Tente novamente em instantes."); });
   if (!response.ok || result?.success !== true) {

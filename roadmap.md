@@ -234,3 +234,8 @@
 
 ## Facebook nas redes sociais
 - [x] Incluir https://www.facebook.com/asaptransportes em todos os pontos com redes sociais (cabeçalho, menu do celular, rodapé, contato e política de privacidade)
+
+## Versão em inglês
+- [x] Criar seletor Português (BR) / Inglês (EUA) no cabeçalho e celular, com preferência persistida
+- [x] Traduzir páginas e formulários, preservando o conteúdo dos artigos do blog em português
+- [x] Verificar troca de idioma, navegação, formulários e layouts nos dois idiomas

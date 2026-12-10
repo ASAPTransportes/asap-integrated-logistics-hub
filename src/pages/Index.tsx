@@ -1,3 +1,5 @@
+import { Helmet } from "react-helmet-async";
+import { t } from "@/lib/i18n";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -15,11 +17,15 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>{t("ASAP Transportes | Transporte rodoviário e logística integrada")}</title>
+        <meta name="description" content={t("Transporte rodoviário de cargas e serviços de terminal em Santos, com cobertura nacional e mais de 20 anos de experiência.")} />
+      </Helmet>
       <Header />
       <main>
         <HeroSection />
         <AeoBlock />
-        <section aria-label="Frota e Estrutura" className="pb-12 md:pb-20">
+        <section aria-label={t("Frota e Estrutura")} className="pb-12 md:pb-20">
           <div className="container mx-auto px-4">
             <FleetStatsBar />
           </div>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { quoteFormSchema } from "@/lib/quote-form";
+import { submissionLocale } from "@/lib/i18n";
 
 // Public form destination from the supplied Brevo embed, not a private credential.
 export const supplierFormUrl = "https://41fbc700.sibforms.com/serve/MUIFAPvmq5sT6r8KT5CjBkVaioe5yY5n_1H4CU7VUxbdhZkH54MEMwiN_7pTryOcLxEGOS-knLvQ-MiKvHb7j9ZSPgSK7U9-eQca1mN8QGap0NhxbHD1TsacIx9Z_txgPcY31cRj81wfa2GsNUGdJqAuAPNY1_ttDrme-iEPcwglZ5TxE2jtelbl8AxoGYUxAJEJnRNn3BKJGeft";
@@ -16,7 +17,7 @@ export async function submitSupplier(input: SupplierContact) {
   const data = supplierFormSchema.parse(input);
   const body = new FormData();
   for (const [field, value] of Object.entries(data)) body.set(field, value);
-  body.set("locale", "pt");
+  body.set("locale", submissionLocale());
   const response = await fetch(`${supplierFormUrl}?isAjax=1`, { method: "POST", body, signal: AbortSignal.timeout(20000) });
   const result = await response.json().catch(() => { throw new Error("Não foi possível confirmar o envio. Tente novamente em instantes."); });
   if (!response.ok || result?.success !== true) {

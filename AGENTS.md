@@ -34,3 +34,5 @@
 - Keep company history in a dedicated editorial data module and share CompanyMenu across institutional pages so the existing About URL remains stable.
 
 - Keep driving reports and supplier proposals in separate Brevo forms (`driving-report.ts`, `supplier-form.ts`) with the supplied field names and acknowledgement checks, so each channel and quote delivery stay independent.
+
+- Keep US English display translations in `src/lib/translations.en.json`, use `t` only for displayed text, and persist the site language through `LanguageProvider`; preserve Portuguese editorial source data, routes, form field names, numeric choices, and all blog article content so switching language never changes business data or delivery.
