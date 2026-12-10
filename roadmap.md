@@ -11,6 +11,14 @@
 
 # Roadmap
 
+## Correção do orçamento
+- [x] Separar DDD e número do código de país nos envios Brevo de orçamento e condução
+- [x] Exibir erros por campo, manter dados para tentativa posterior e impedir confirmação de envio rejeitado
+- [x] Conferir fluxo no navegador em português e inglês e rodar testes relacionados (29 testes aprovados; rejeição e reenvio simulados no navegador; formato nacional aceito pelo Brevo em diagnóstico real)
+
+## Texto para equipe de TI
+- [x] Resumir a recusa de gravação FTP 550 e o redirecionamento externo no celular, com solicitações objetivas de correção
+
 ## Artigo sobre restrição de cargas em Guarulhos
 - [x] Incluir o conteúdo enviado com cronograma, exceções e identificação da fonte
 - [x] Criar capa ilustrativa 1600 × 900 com caminhão ASAP e terminal aeroportuário

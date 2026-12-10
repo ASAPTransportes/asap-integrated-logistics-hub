@@ -49,7 +49,7 @@ describe("English form deliveries preserve provider field values", () => {
     stubDelivery(); setLanguage("en-US"); await submitQuote(contact);
     expect(deliveredBody().get("locale")).toBe("en");
     expect(deliveredBody().get("_DETECTED_POSTALCODE")).toBe("Language Test");
-    expect(deliveredBody().get("SMS")).toBe("5511900000000");
+    expect(deliveredBody().get("SMS")).toBe("11900000000");
   });
   it("uses English locale for suppliers without changing the product text", async () => {
     stubDelivery(); setLanguage("en-US");

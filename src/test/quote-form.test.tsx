@@ -24,7 +24,7 @@ describe("Brevo quote delivery", () => {
     expect(body.get("_DETECTED_POSTALCODE")).toBe(contact.nome);
     expect(body.get("_DETECTED_CITY")).toBe(contact.empresa);
     expect(body.get("EMAIL")).toBe(contact.email);
-    expect(body.get("SMS")).toBe("5511900000000");
+    expect(body.get("SMS")).toBe("11900000000");
     expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
     expect(body.get("locale")).toBe("pt");
   });
@@ -39,6 +39,16 @@ describe("Brevo quote delivery", () => {
   it("does not treat an unreadable response as sent", async () => {
     vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => { throw new SyntaxError(); } } as unknown as Response);
     await expect(submitQuote(contact)).rejects.toThrow();
+  });
+  it("does not treat a null response as sent", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => null } as Response);
+    await expect(submitQuote(contact)).rejects.toThrow("Não foi possível confirmar o envio.");
+  });
+  it("sends a prefixed input with its country code separated exactly once", async () => {
+    await submitQuote({ ...contact, telefone: "+55 (13) 99999-9999" });
+    const body = vi.mocked(fetch).mock.calls[0][1]?.body as FormData;
+    expect(body.get("SMS")).toBe("13999999999");
+    expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
   });
   it("rejects invalid input before sending it externally", async () => {
     await expect(submitQuote({ ...contact, email: "invalid" })).rejects.toThrow();
@@ -73,5 +83,30 @@ describe("Brevo quote delivery", () => {
     expect(new URL(link.getAttribute("href") ?? "").pathname).toBe(`/${company.whatsapp}`);
     fireEvent.click(screen.getByRole("button", { name: "Aguardar contato" }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+  });
+  it("blocks empty required fields and focuses the first invalid field", () => {
+    render(<BrowserRouter><QuoteLink>Orçamento</QuoteLink><QuoteDialog /></BrowserRouter>);
+    fireEvent.click(screen.getByRole("link", { name: "Orçamento" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
+    for (const label of ["Nome", "Empresa", "E-mail", "WhatsApp"]) expect(screen.getByLabelText(label)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Nome")).toHaveFocus();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("blocks an invalid email and lets corrected data be retried after provider rejection", async () => {
+    render(<BrowserRouter><QuoteLink>Orçamento</QuoteLink><QuoteDialog /></BrowserRouter>);
+    fireEvent.click(screen.getByRole("link", { name: "Orçamento" }));
+    for (const [label, value] of [["Nome", contact.nome], ["Empresa", contact.empresa], ["E-mail", "invalid"], ["WhatsApp", contact.telefone]]) fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
+    expect(screen.getByLabelText("E-mail")).toHaveAttribute("aria-invalid", "true");
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: contact.email } });
+    vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => ({ success: false }) } as Response);
+    fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
+    await screen.findByRole("alert");
+    expect(screen.queryByRole("link", { name: "Ir para WhatsApp" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("E-mail")).toHaveValue(contact.email);
+    fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
+    await screen.findByRole("link", { name: "Ir para WhatsApp" });
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });

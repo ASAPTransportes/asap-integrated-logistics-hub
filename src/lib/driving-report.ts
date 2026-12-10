@@ -28,7 +28,7 @@ export async function submitDrivingReport(input: DrivingReport) {
   const body = new FormData();
   for (const [field, value] of Object.entries(data)) body.set(field, value);
   body.set("DATA_DA_OCORRENCIA", data.DATA_DA_OCORRENCIA.split("-").reverse().join("-"));
-  body.set("SMS", `55${data.SMS}`);
+  body.set("SMS", data.SMS);
   body.set("SMS__COUNTRY_CODE", "+55");
   body.set("locale", submissionLocale());
   const response = await fetch(`${drivingReportUrl}?isAjax=1`, { method: "POST", body, signal: AbortSignal.timeout(20000) });

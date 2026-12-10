@@ -16,7 +16,7 @@ describe("formulário Brevo de condução", () => {
     const body = options?.body as FormData;
     for (const field of ["TIPO_DE_RELATO", "IDENTIFICACAO_DO_VEICULO", "HORARIO_APROXIMADO", "LOCAL_DA_OCORRENCIA", "O_QUE_ACONTECEU", "DESEJA_RECEBER_UM_RETORNO", "NOME", "EMAIL", "email_address_check"] as const) expect(body.get(field)).toBe(report[field]);
     expect(body.get("DATA_DA_OCORRENCIA")).toBe("09-12-2026");
-    expect(body.get("SMS")).toBe("5511900000000");
+    expect(body.get("SMS")).toBe("11900000000");
     expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
     expect(body.get("locale")).toBe("pt");
   });

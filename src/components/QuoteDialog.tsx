@@ -12,6 +12,7 @@ export default function QuoteDialog() {
   const [step, setStep] = useState<"form" | "choice" | "thanks">("form");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof QuoteContact, string>>>({});
   const [contact, setContact] = useState<QuoteContact>();
   const [service, setService] = useState<string>();
   const trigger = useRef<HTMLElement | null>(null);
@@ -22,14 +23,14 @@ export default function QuoteDialog() {
       trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const detail = (event as CustomEvent<{ service?: string }>).detail;
       setService(detail?.service);
-      setError(""); setStep("form"); setContact(undefined); setOpen(true);
+      setError(""); setFieldErrors({}); setStep("form"); setContact(undefined); setOpen(true);
     };
     window.addEventListener(quoteOpenEvent, show);
     return () => window.removeEventListener(quoteOpenEvent, show);
   }, []);
 
   useEffect(() => {
-    if (location.hash === "#orcamento") { setStep("form"); setError(""); setOpen(true); }
+    if (location.hash === "#orcamento") { setStep("form"); setError(""); setFieldErrors({}); setOpen(true); }
     else setOpen(false);
   }, [location.pathname, location.hash]);
 
@@ -38,14 +39,35 @@ export default function QuoteDialog() {
     if (busy) return;
     const fields = new FormData(event.currentTarget);
     const parsed = quoteFormSchema.safeParse(Object.fromEntries(fields));
-    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Confira os dados."); return; }
-    setBusy(true); setError("");
+    if (!parsed.success) {
+      const errors: Partial<Record<keyof QuoteContact, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (field === "nome" || field === "empresa" || field === "email" || field === "telefone") errors[field] ??= issue.message;
+      }
+      setFieldErrors(errors); setError("");
+      const firstField = Object.keys(errors)[0];
+      if (firstField) event.currentTarget.querySelector<HTMLInputElement>(`[name="${firstField}"]`)?.focus();
+      return;
+    }
+    setBusy(true); setError(""); setFieldErrors({});
     try {
       await submitQuote(parsed.data, String(fields.get("email_address_check") ?? ""));
       setContact(parsed.data); setStep("choice");
     } catch (cause) {
       setError(cause instanceof Error && cause.name !== "TimeoutError" && cause.name !== "TypeError" ? cause.message : t("Não foi possível confirmar o envio. Verifique sua conexão e tente novamente."));
     } finally { setBusy(false); }
+  }
+
+  function validationProps(field: keyof QuoteContact) {
+    return {
+      "aria-invalid": Boolean(fieldErrors[field]),
+      "aria-describedby": fieldErrors[field] ? `quote-${field}-error` : undefined,
+      onChange: () => { setFieldErrors(previous => ({ ...previous, [field]: undefined })); setError(""); },
+    };
+  }
+  function fieldError(field: keyof QuoteContact) {
+    return fieldErrors[field] && <p id={`quote-${field}-error`} role="alert" className="mt-2 text-sm text-destructive">{t(fieldErrors[field])}</p>;
   }
 
   return <Dialog.Root open={open} onOpenChange={value => { if (!busy) setOpen(value); }}>
@@ -57,12 +79,12 @@ export default function QuoteDialog() {
           {t(step === "form" ? (service ?? "Dúvidas e orçamentos") : step === "choice" ? "Ir para WhatsApp ou aguardar contato?" : "Em breve falaremos com você!")}
         </Dialog.Description>
         <Dialog.Close asChild><Button variant="ghost" size="icon" disabled={busy} aria-label={t("Fechar formulário")} className="absolute right-3 top-3"><X /></Button></Dialog.Close>
-        {step === "form" && <form onSubmit={submit} className="mt-6 space-y-4" aria-busy={busy}>
+        {step === "form" && <form onSubmit={submit} noValidate className="mt-6 space-y-4" aria-busy={busy}>
           <fieldset disabled={busy} className="space-y-4">
-            <div><label htmlFor="quote-nome" className="mb-2 block text-sm font-semibold">{t("Nome")}</label><Input id="quote-nome" name="nome" autoComplete="name" required minLength={2} maxLength={200} /></div>
-            <div><label htmlFor="quote-empresa" className="mb-2 block text-sm font-semibold">{t("Empresa")}</label><Input id="quote-empresa" name="empresa" autoComplete="organization" required minLength={2} maxLength={200} /></div>
-            <div><label htmlFor="quote-email" className="mb-2 block text-sm font-semibold">{t("E-mail")}</label><Input id="quote-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
-            <div><label htmlFor="quote-telefone" className="mb-2 block text-sm font-semibold">{t("WhatsApp")}</label><div className="flex items-center gap-2"><span className="text-sm font-semibold">+55</span><Input id="quote-telefone" name="telefone" type="tel" autoComplete="tel-national" placeholder={t("DDD + número")} required maxLength={25} /></div></div>
+            <div><label htmlFor="quote-nome" className="mb-2 block text-sm font-semibold">{t("Nome")}</label><Input id="quote-nome" name="nome" autoComplete="name" required minLength={2} maxLength={200} {...validationProps("nome")} />{fieldError("nome")}</div>
+            <div><label htmlFor="quote-empresa" className="mb-2 block text-sm font-semibold">{t("Empresa")}</label><Input id="quote-empresa" name="empresa" autoComplete="organization" required minLength={2} maxLength={200} {...validationProps("empresa")} />{fieldError("empresa")}</div>
+            <div><label htmlFor="quote-email" className="mb-2 block text-sm font-semibold">{t("E-mail")}</label><Input id="quote-email" name="email" type="email" autoComplete="email" required maxLength={254} {...validationProps("email")} />{fieldError("email")}</div>
+            <div><label htmlFor="quote-telefone" className="mb-2 block text-sm font-semibold">{t("WhatsApp")}</label><div className="flex items-center gap-2"><span className="text-sm font-semibold">+55</span><Input id="quote-telefone" name="telefone" type="tel" autoComplete="tel-national" placeholder={t("DDD + número")} required maxLength={25} {...validationProps("telefone")} /></div>{fieldError("telefone")}</div>
             <input type="text" name="email_address_check" value="" readOnly className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           </fieldset>
           <p className="text-xs leading-relaxed text-muted-foreground">{t("Seus dados serão enviados à ASAP pelo Brevo para atender sua solicitação. ")}<Link to="/politica-de-privacidade" onClick={() => setOpen(false)} className="font-semibold text-primary underline underline-offset-4">{t("Política de Privacidade")}</Link></p>

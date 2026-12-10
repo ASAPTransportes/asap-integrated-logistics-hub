@@ -29,7 +29,7 @@ export async function submitQuote(contact: QuoteContact, honeypot = "") {
   body.set("_DETECTED_POSTALCODE", data.nome);
   body.set("_DETECTED_CITY", data.empresa);
   body.set("EMAIL", data.email);
-  body.set("SMS", `55${data.telefone}`);
+  body.set("SMS", data.telefone);
   body.set("SMS__COUNTRY_CODE", "+55");
   body.set("email_address_check", "");
   body.set("locale", submissionLocale());
@@ -38,7 +38,7 @@ export async function submitQuote(contact: QuoteContact, honeypot = "") {
   });
   const result = await response.json().catch(() => { throw new Error("Não foi possível confirmar o envio. Tente novamente em instantes."); });
   if (!response.ok || result?.success !== true) {
-    const errors = result.errors && typeof result.errors === "object" ? Object.values(result.errors).filter(value => typeof value === "string").join(" ") : "";
-    throw new Error(errors || (typeof result.message === "string" ? result.message : "Não foi possível confirmar o envio. Confira os dados e tente novamente."));
+    const errors = result?.errors && typeof result.errors === "object" ? Object.values(result.errors).filter(value => typeof value === "string").join(" ") : "";
+    throw new Error(errors || (typeof result?.message === "string" ? result.message : "Não foi possível confirmar o envio. Confira os dados e tente novamente."));
   }
 }

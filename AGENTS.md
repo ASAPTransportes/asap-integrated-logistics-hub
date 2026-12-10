@@ -30,6 +30,7 @@
 - Keep mission, vision and values in `src/lib/company.ts`, rendered via shared `CompanyPillars` cards with the photo-card hover.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
 - Auto-deploy to KingHost on push to main via FTPS into `./`; destination already validated.
 - Use one global QuoteDialog with Brevo acknowledgement before choices to prevent false lead success.
+- Submit national phone numbers in Brevo SMS fields with the country code in SMS__COUNTRY_CODE only; validate quote fields inline before delivery so browser validation cannot silently block submission.
 
 - Keep company history in a dedicated editorial data module and share CompanyMenu across institutional pages so the existing About URL remains stable.
 
