@@ -17,6 +17,7 @@ export const company = {
   email: "comercial@asaptransportes.com.br",
   contactFormsEmail: "queila@asaptransportes.com.br",
   clientAreaUrl: "https://sistema.asaptransportes.com.br/cargas/agenda-2",
+  clientAreaLoginUrl: "https://sistema.asaptransportes.com.br/login",
   recruitmentEmail: "recrutamento@asaptransportes.com.br",
 };
 

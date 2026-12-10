@@ -227,3 +227,7 @@
 - [ ] Confirmar recebimento real no Brevo após um envio do responsável (não realizado com dados fictícios)
 - [x] Substituir o formulário de “Seja um fornecedor” pelos campos e destino Brevo do anexo (nome, telefone, e-mail, produto)
 - [x] Clarear o azul da máscara do primeiro bloco para ficar próximo do azul padrão
+
+## Botão Área do cliente no cabeçalho
+- [x] Criar botão Área do cliente ao lado de Faça um Orçamento apontando para o login do sistema
+- [ ] Confirmar se o atalho antigo da barra fina (agenda de cargas) permanece ou passa a apontar para o login
