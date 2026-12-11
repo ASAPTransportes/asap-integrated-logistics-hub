@@ -229,6 +229,12 @@
 - [ ] Remover o script de redirecionamento encontrado no site publicado: ele abre um link encurtado externo para visitantes no celular e não faz parte do projeto
 - [ ] Revisar `index.html` e `.htaccess` no painel da KingHost e trocar as senhas de acesso por FTP
 
+## Revisão da publicação após recusa de escrita
+- [x] Conferir workflow, destino confirmado `./`, secrets referenciados e preservação com `dangerous-clean-slate: false`; nenhuma inconsistência comprovada nesses parâmetros
+- [x] Sincronizar o arquivo de dependências com a lista atual e verificar `npm ci --dry-run`, 89 testes do site e 6 testes de publicação
+- [x] Conferir ausência do redirecionamento indevido nos arquivos de aplicação e nas regras de publicação do projeto
+- [ ] Confirmar envio bem-sucedido após a TI/KingHost corrigir permissões; depende do acesso de escrita no servidor e de nova execução do GitHub Actions
+
 ## Formulário de condução enviado
 - [x] Substituir o formulário de “Como estou dirigindo” pelos campos e destino Brevo do anexo, mantendo fornecedores e orçamentos separados
 - [x] Verificar envio e rejeição com respostas Brevo simuladas, apresentação no computador e celular e disponibilidade do formulário original (HTTP 200)
