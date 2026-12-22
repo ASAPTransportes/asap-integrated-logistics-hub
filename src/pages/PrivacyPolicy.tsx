@@ -31,7 +31,7 @@ const PrivacyPolicy = () => (
 
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="mx-auto max-w-4xl">
-          <p className="mb-8 text-sm text-muted-foreground">{t("Última atualização: 9 de dezembro de 2026.")}</p>
+          <p className="mb-8 text-sm text-muted-foreground">{t("Última atualização: 21 de dezembro de 2026.")}</p>
 
           <section aria-labelledby="privacidade-controladora" className="mb-10">
             <h2 id="privacidade-controladora" className="mb-4 text-2xl">{t("1. Quem responde pelos dados")}</h2>
@@ -41,6 +41,7 @@ const PrivacyPolicy = () => (
 
           <section aria-labelledby="privacidade-contato" className="mb-10">
             <h2 id="privacidade-contato" className="mb-4 text-2xl">{t("2. Dados que você decide enviar")}</h2>
+            <p className="mb-4 leading-relaxed text-muted-foreground">{t("O orçamento também pode incluir origem, destino, quantidade e tipo de contêiner, peso, dimensões, mercadoria e valor declarado. A solicitação completa é salva no Lovable Cloud para atendimento pela ASAP. Esses detalhes também são incluídos na mensagem se você escolher continuar pelo WhatsApp.")}</p>
             <p className="mb-4 leading-relaxed text-muted-foreground">{t("O formulário de contato e orçamento solicita nome, empresa, e-mail e WhatsApp. Esses dados são enviados ao Brevo, fornecedor utilizado pela ASAP para receber solicitações de atendimento. Após o envio, você pode abrir o WhatsApp com uma mensagem contendo seus dados ou aguardar nosso contato. O canal “Como estou dirigindo” envia ao Brevo o tipo de relato, identificação do veículo, data, horário aproximado, local, descrição do ocorrido, preferência de retorno, nome, telefone e e-mail. O canal “Seja um fornecedor” envia ao Brevo nome, telefone, e-mail e o produto ou serviço oferecido. O site não possui cadastro nem login; a Área do cliente leva a um sistema externo. Também podemos receber informações que você decidir enviar por telefone, e-mail, redes sociais ou em candidaturas.")}</p>
             <p className="leading-relaxed text-muted-foreground">{t("Usamos essas informações para responder à solicitação, preparar propostas, prestar atendimento, manter registros da relação comercial ou avaliar candidaturas. O preenchimento não autoriza automaticamente o envio de publicidade. O conteúdo também passa pelos fornecedores do canal escolhido, como o Brevo, sua operadora, provedor de e-mail ou plataforma de mensagens. Consulte a ")}<a className="font-semibold text-primary underline underline-offset-4" href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">{t("política de privacidade do Brevo")}</a>.
             </p>

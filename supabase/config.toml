@@ -1,1 +1,4 @@
 project_id = "umokqgldbrwhyjozrgac"
+
+[functions.submit-quote]
+verify_jwt = false

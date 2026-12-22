@@ -29,7 +29,7 @@
 - Render `PortoBrasilBlock` right after the fleet counters on home and infrastructure, with coverage data from `src/lib/company.ts`.
 - Keep mission, vision and values in `src/lib/company.ts`, rendered via shared `CompanyPillars` cards with the photo-card hover.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
 - Auto-deploy to KingHost on push to main via FTPS into `./`; destination already validated.
-- Use one global QuoteDialog with Brevo acknowledgement before choices to prevent false lead success.
+- Use one global QuoteDialog; acknowledge Brevo contact delivery and Cloud request storage before choices to prevent false success.
 - Submit national phone numbers in Brevo SMS fields with the country code in SMS__COUNTRY_CODE only; validate quote fields inline before delivery so browser validation cannot silently block submission.
 
 - Keep company history in a dedicated editorial data module and share CompanyMenu across institutional pages so the existing About URL remains stable.
@@ -37,3 +37,5 @@
 - Keep driving reports and supplier proposals in separate Brevo forms (`driving-report.ts`, `supplier-form.ts`) with the supplied field names and acknowledgement checks, so each channel and quote delivery stay independent.
 
 - Keep US English display translations in `src/lib/translations.en.json`, use `t` only for displayed text, and persist the site language through `LanguageProvider`; preserve Portuguese editorial source data, routes, form field names, numeric choices, and all blog article content so switching language never changes business data or delivery.
+
+- Isolate quote operation validation and Cloud alerts from report and supplier delivery.
