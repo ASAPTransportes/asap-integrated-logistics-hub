@@ -41,7 +41,7 @@ describe("aviso de privacidade", () => {
     render(<MemoryRouter><CookieConsent /><Footer /></MemoryRouter>);
 
     fireEvent.click(screen.getByRole("button", { name: "Configurações de cookies" }));
-    const analyticsSwitch = await screen.findByRole("switch", { name: "Permitir análise fornecida pela Lovable" });
+    const analyticsSwitch = await screen.findByRole("switch", { name: "Permitir análise fornecida pela Lovable e pelo Google Analytics" });
     expect(analyticsSwitch).toHaveAttribute("aria-checked", "false");
     expect(screen.getByText("Necessários")).toBeInTheDocument();
 

@@ -103,14 +103,14 @@ const CookieConsent = () => {
               </div>
               <div className="flex items-start justify-between gap-4 rounded-md border border-border p-4">
                 <div>
-                  <h3 className="text-sm">{t("Análise, fornecida pela Lovable")}</h3>
+                  <h3 className="text-sm">{t("Análise, fornecida pela Lovable e pelo Google Analytics")}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("Mede visitas e cliques para melhorar o site.")}</p>
                 </div>
                 <Switch.Root
                   checked={!globalPrivacyControl && analyticsGranted}
                   onCheckedChange={setAnalyticsGranted}
                   disabled={globalPrivacyControl}
-                  aria-label={t("Permitir análise fornecida pela Lovable")}
+                  aria-label={t("Permitir análise fornecida pela Lovable e pelo Google Analytics")}
                   className="relative h-6 w-11 shrink-0 rounded-full border border-input bg-input outline-none transition-colors data-[state=checked]:border-primary data-[state=checked]:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-background shadow-sm transition-transform data-[state=checked]:translate-x-[22px]" />
