@@ -5,6 +5,7 @@ import QuoteDialog from "@/components/QuoteDialog";
 import QuoteLink from "@/components/QuoteLink";
 import { brevoFormUrl, quoteFormSchema, quoteWhatsAppUrl, submitQuote } from "@/lib/quote-form";
 import { company } from "@/lib/company";
+import { supabase } from "@/integrations/supabase/client";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn().mockResolvedValue({ data: { success: true, notified: true }, error: null }) } } }));
 
@@ -85,7 +86,8 @@ describe("Brevo quote delivery", () => {
     const link = await screen.findByRole("link", { name: "Ir para WhatsApp" });
     expect(new URL(link.getAttribute("href") ?? "").pathname).toBe(`/${company.whatsapp}`);
     fireEvent.click(screen.getByRole("button", { name: "Aguardar contato" }));
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalled());
+    expect(fetch).not.toHaveBeenCalled();
   });
   it("blocks empty required fields and focuses the first invalid field", () => {
     render(<BrowserRouter><QuoteLink>Orçamento</QuoteLink><QuoteDialog /></BrowserRouter>);
@@ -105,7 +107,7 @@ describe("Brevo quote delivery", () => {
     expect(screen.getByLabelText("E-mail")).toHaveAttribute("aria-invalid", "true");
     expect(fetch).not.toHaveBeenCalled();
     fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: contact.email } });
-    vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => ({ success: false }) } as Response);
+    vi.mocked(supabase.functions.invoke).mockResolvedValueOnce({ data: { success: false }, error: null } as never);
     if (screen.queryByRole("button", { name: "Continuar" })) fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     if (!(screen.getByText("Enviar solicitação") as HTMLButtonElement).hidden) fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
     await screen.findByRole("alert");
@@ -114,6 +116,6 @@ describe("Brevo quote delivery", () => {
     if (screen.queryByRole("button", { name: "Continuar" })) fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     if (!(screen.getByText("Enviar solicitação") as HTMLButtonElement).hidden) fireEvent.click(screen.getByRole("button", { name: "Enviar solicitação" }));
     await screen.findByRole("link", { name: "Ir para WhatsApp" });
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

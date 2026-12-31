@@ -104,7 +104,7 @@ export default function QuoteDialog() {
           </div>
             <input type="text" name="email_address_check" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           </fieldset>
-          <p className="text-xs leading-relaxed text-muted-foreground">{t("Seus dados de contato serão enviados ao Brevo. A solicitação completa será salva no Lovable Cloud para atendimento da ASAP. ")}<Link to="/politica-de-privacidade" onClick={() => setOpen(false)} className="font-semibold text-primary underline underline-offset-4">{t("Política de Privacidade")}</Link></p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{t("Sua solicitação será salva no Lovable Cloud para atendimento da ASAP. Após o envio, você pode continuar pelo WhatsApp. ")}<Link to="/politica-de-privacidade" onClick={() => setOpen(false)} className="font-semibold text-primary underline underline-offset-4">{t("Política de Privacidade")}</Link></p>
           {error && <p role="alert" className="text-sm leading-relaxed text-destructive">{t(error)}</p>}
           {!operationStep && <Button type="button" className="w-full" onClick={event => {
             const form = event.currentTarget.closest("form")!;

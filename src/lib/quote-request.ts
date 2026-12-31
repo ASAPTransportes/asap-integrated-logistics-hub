@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { quoteFormSchema, submitQuote, quoteWhatsAppUrl, type QuoteContact } from "./quote-form";
+import { quoteFormSchema, quoteWhatsAppUrl, type QuoteContact } from "./quote-form";
 import { t } from "./i18n";
 
 export const operationFields = [
@@ -22,7 +22,6 @@ export async function submitQuoteRequest(data: QuoteRequest, trap: string, id: s
   if (trap) throw new Error("Não foi possível enviar. Tente novamente.");
   const { data: result, error } = await supabase.functions.invoke("submit-quote", { body: { ...parsed, trap, id, service } });
   if (error || result?.success !== true) throw new Error("Não foi possível salvar a solicitação. Tente novamente.");
-  await submitQuote(parsed, trap);
   return result as { success: true; notified: boolean };
 }
 export function requestWhatsAppUrl(data: QuoteRequest, service?: string) {

@@ -28,7 +28,7 @@ describe("botão Área do cliente no cabeçalho", () => {
     const view = render(<App />);
     const header = screen.getByRole("banner");
     const system = within(header).getAllByRole("link").filter(link => (link.getAttribute("href") ?? "").includes("sistema.asaptransportes.com.br"));
-    expect(system.length).toBeGreaterThan(1);
+    expect(system).toHaveLength(1);
     system.forEach(link => expect(link).toHaveAttribute("href", LOGIN_URL));
     view.unmount();
   });

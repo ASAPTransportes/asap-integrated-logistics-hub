@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Intranet from "./pages/Intranet";
 import Services from "./pages/Services";
 import Infrastructure from "./pages/Infrastructure";
 import News from "./pages/News";
@@ -48,6 +49,7 @@ const AppContent = () => {
           <Route path="/" element={<Index />} />
 
           {/* Institutional pages */}
+          <Route path="/intranet" element={<Intranet />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/infraestrutura" element={<Infrastructure />} />
           <Route path="/carreiras" element={<Careers />} />

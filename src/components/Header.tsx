@@ -28,7 +28,7 @@ const Header = () => {
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
   }, []);
-  const navLinks = [{ label: t("Início"), href: "/" }, { label: t("A empresa"), href: "/a-empresa" }, { label: t("Frota e Estrutura"), href: "/infraestrutura" }, { label: t("Notícias"), href: "/noticias" }];
+  const navLinks = [{ label: t("Início"), href: "/" }, { label: t("A empresa"), href: "/a-empresa" }, { label: t("Frota e Estrutura"), href: "/infraestrutura" }, { label: t("Notícias"), href: "/noticias" }, { label: t("Intranet"), href: "/intranet" }];
   const activeClass = (path: string) => location.pathname === path ? "bg-primary/5 text-primary" : "text-muted-foreground";
   return (
     <header className="site-header fixed inset-x-0 top-0 z-40 border-b border-border bg-background shadow-card">
@@ -37,7 +37,6 @@ const Header = () => {
           <span>{t("20 anos conectando operações e destinos")}</span>
           <div className="flex items-center gap-4">
             <LanguageSelector compact />
-            <a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">{t("Área do cliente ")}<ArrowUpRight className="h-3 w-3" /></a>
             <a href="tel:1332161600" className="flex items-center gap-1.5"><Phone className="h-3 w-3 text-accent" />{t("(13) 3216-1600")}</a>
             <a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label={t("Facebook da ASAP Transportes")}><Facebook className="h-3.5 w-3.5" /></a>
             <a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label={t("Instagram da ASAP Transportes")}><Instagram className="h-3.5 w-3.5" /></a>
@@ -53,7 +52,7 @@ const Header = () => {
           </Link>
           <img src={aeoMark.url} alt={t("AEO Qualificado")} className="h-14 w-24 object-contain md:h-16 md:w-28" />
         </div>
-        <nav aria-label={t("Navegação principal")} className="hidden items-center gap-1 xl:flex">
+        <nav aria-label={t("Navegação principal")} className="hidden items-center gap-1 2xl:flex">
           {navLinks.slice(0, 1).map(link => <Button key={link.label} variant="ghost" className={`px-3 ${activeClass(link.href)}`} asChild><Link to={link.href}>{t(link.label)}</Link></Button>)}
           <Popover open={companyOpen} onOpenChange={setCompanyOpen}>
             <PopoverTrigger asChild><Button variant="ghost" className={`px-3 ${location.pathname.startsWith("/a-empresa") ? "text-primary" : "text-muted-foreground"}`}>{t("A empresa ")}<ChevronDown /></Button></PopoverTrigger>
@@ -86,8 +85,8 @@ const Header = () => {
           <Button variant="outline" className="hidden lg:inline-flex" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">{t("Área do cliente ")}<ArrowUpRight /></a></Button>
           <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>{t("Faça um Orçamento ")}<ArrowUpRight /></QuoteLink></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 xl:hidden" aria-label={t("Abrir menu")}><Menu className="h-5 w-5" /></Button></SheetTrigger>
-            <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md xl:hidden">
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 2xl:hidden" aria-label={t("Abrir menu")}><Menu className="h-5 w-5" /></Button></SheetTrigger>
+            <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md 2xl:hidden">
               <div className="flex h-20 shrink-0 items-center border-b border-border px-5"><Link to="/" onClick={closeMenus} aria-label={t("ASAP Transportes — início")}><img src={logo} alt={t("ASAP Transportes")} className="h-12 w-auto" /></Link></div>
               <SheetTitle className="sr-only">{t("Menu da ASAP Transportes")}</SheetTitle><SheetDescription className="sr-only">{t("Páginas, serviços e canais de contato.")}</SheetDescription>
               <nav id="mobile-menu" aria-label={t("Navegação no celular")} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">

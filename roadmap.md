@@ -1,4 +1,6 @@
 # Trabalho atual
+- [x] Adicionar Intranet em construção e remover Área do cliente da barra superior.
+- [x] Retirar Brevo dos orçamentos e conferir armazenamento e WhatsApp.
 - [x] Acrescentar detalhes da operação mantendo contato e escolha WhatsApp/aguardar.
 - [x] Salvar solicitações com segurança e verificar a função de recebimento.
 - [x] Verificar testes e formulário em português/inglês e celular.
