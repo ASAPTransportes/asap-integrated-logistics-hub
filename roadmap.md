@@ -1,4 +1,5 @@
 # Trabalho atual
+- [x] Restringir o Google Analytics ao domínio oficial e testar bloqueio na Lovable e na prévia.
 - [x] Trocar a capa e converter a galeria dos 20 anos em carrossel.
 - [x] Completar o carrossel com 50 fotos reais, importadas do Google Drive autorizado.
 - [x] Igualar botões Intranet e Área do cliente e mover orçamento para botão flutuante amarelo.
