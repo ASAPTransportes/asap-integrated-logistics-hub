@@ -40,4 +40,4 @@
 
 - Isolate quote operation validation and Cloud alerts from report and supplier delivery.
 
-- Authorize /admin reads via user_roles and RLS; keep resumes private, with admin-only signed downloads.
+- Authorize /admin and /rh via user_roles and RLS; HR can read only applications and private signed resumes, while admins retain every channel.

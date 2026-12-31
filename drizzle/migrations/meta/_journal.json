@@ -36,6 +36,13 @@
       "when": 1798748393693,
       "tag": "0004_restrict_hr_to_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798748478995,
+      "tag": "0005_merge_application_read_permissions",
+      "breakpoints": true
     }
   ]
 }

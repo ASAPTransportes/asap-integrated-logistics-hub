@@ -52,6 +52,7 @@ const AppContent = () => {
           {/* Institutional pages */}
           <Route path="/intranet" element={<Intranet />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/rh" element={<Admin hrOnly />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/infraestrutura" element={<Infrastructure />} />
           <Route path="/carreiras" element={<Careers />} />

@@ -6,7 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Admin from '@/pages/Admin';
 import { supabase } from '@/integrations/supabase/client';
 vi.mock('@/integrations/supabase/client',()=>({supabase:{auth:{getUser:vi.fn(),onAuthStateChange:vi.fn(()=>({data:{subscription:{unsubscribe:vi.fn()}}})),signOut:vi.fn(),signInWithPassword:vi.fn()},rpc:vi.fn(),from:vi.fn()}}));
-function show(){render(<HelmetProvider><QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><MemoryRouter><Admin/></MemoryRouter></QueryClientProvider></HelmetProvider>);}
+function show(hrOnly=false,path="/"){render(<HelmetProvider><QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><MemoryRouter initialEntries={[path]}><Admin hrOnly={hrOnly}/></MemoryRouter></QueryClientProvider></HelmetProvider>);}
 beforeEach(()=>{vi.mocked(supabase.from).mockClear();vi.mocked(supabase.rpc).mockReset();vi.mocked(supabase.auth.getUser).mockReset();});
 describe('painel restrito',()=>{
  it('never reads submissions when signed out',async()=>{vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:null},error:null} as never);show();await screen.findByRole('heading',{name:'Acesso restrito'});expect(supabase.from).not.toHaveBeenCalled();expect(supabase.rpc).not.toHaveBeenCalled();});
@@ -30,3 +30,24 @@ describe('painel restrito',()=>{
   expect(supabase.from).toHaveBeenCalledWith('career_applications');fireEvent.change(screen.getByLabelText('Filtrar por vaga'),{target:{value:'Banco de talentos'}});await screen.findByText('Nenhum envio neste canal.');expect(builder.eq).toHaveBeenCalledWith('vacancy','Banco de talentos');
  });
 });
+
+ describe('acesso exclusivo RH',()=>{
+ it('mantém apenas candidaturas mesmo com canal de orçamento na URL',async()=>{
+ vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:{id:'hr-id',email:'recrutamento@asaptransportes.com.br'}},error:null} as never);
+ vi.mocked(supabase.rpc).mockImplementation(async(_name,args)=>({data:args._role==='hr',error:null}) as never);
+ const builder={select:vi.fn(),eq:vi.fn(),order:vi.fn(),range:vi.fn().mockResolvedValue({data:[],count:0,error:null})};for(const fn of ['select','eq','order'] as const)builder[fn].mockReturnValue(builder);vi.mocked(supabase.from).mockReturnValue(builder as never);
+ show(true,'/rh?canal=quote');await screen.findByText('Nenhum envio neste canal.');
+ expect(supabase.from).toHaveBeenCalledWith('career_applications');expect(supabase.from).not.toHaveBeenCalledWith('contact_submissions');
+ for(const name of ['Orçamentos','Como estou dirigindo','Seja um fornecedor'])expect(screen.queryByRole('button',{name:new RegExp(`^${name}$`)})).not.toBeInTheDocument();
+ fireEvent.change(screen.getByLabelText('Filtrar por vaga'),{target:{value:'Banco de talentos'}});await waitFor(()=>expect(builder.eq).toHaveBeenCalledWith('vacancy','Banco de talentos'));
+ });
+ it('nega o painel geral à conta de RH',async()=>{
+ vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:{id:'hr-id',email:'recrutamento@asaptransportes.com.br'}},error:null} as never);vi.mocked(supabase.rpc).mockResolvedValue({data:false,error:null} as never);
+ show();await screen.findByText('Esta conta não tem acesso ao painel.');expect(supabase.from).not.toHaveBeenCalled();
+ });
+ it('permite que um administrador geral também consulte o painel de RH',async()=>{
+ vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:{id:'admin-id',email:'queila@asaptransportes.com.br'}},error:null} as never);vi.mocked(supabase.rpc).mockImplementation(async(_name,args)=>({data:args._role==='admin',error:null}) as never);
+ const builder={select:vi.fn(),eq:vi.fn(),order:vi.fn(),range:vi.fn().mockResolvedValue({data:[],count:0,error:null})};for(const fn of ['select','eq','order'] as const)builder[fn].mockReturnValue(builder);vi.mocked(supabase.from).mockReturnValue(builder as never);
+ show(true);await screen.findByText('Nenhum envio neste canal.');expect(supabase.from).toHaveBeenCalledWith('career_applications');
+ });
+ });
