@@ -1,3 +1,13 @@
+import anniversaryPhoto1 from "@/assets/asap-festa-20-anos-01.jpg.asset.json";
+import anniversaryPhoto2 from "@/assets/asap-festa-20-anos-02.jpg.asset.json";
+import anniversaryPhoto3 from "@/assets/asap-festa-20-anos-03.jpg.asset.json";
+import anniversaryPhoto4 from "@/assets/asap-festa-20-anos-04.jpg.asset.json";
+import anniversaryPhoto5 from "@/assets/asap-festa-20-anos-05.jpg.asset.json";
+import anniversaryPhoto6 from "@/assets/asap-festa-20-anos-06.jpg.asset.json";
+import anniversaryPhoto7 from "@/assets/asap-festa-20-anos-07.jpg.asset.json";
+import anniversaryPhoto8 from "@/assets/asap-festa-20-anos-08.jpg.asset.json";
+import anniversaryPhoto9 from "@/assets/asap-festa-20-anos-09.jpg.asset.json";
+import anniversaryPhoto10 from "@/assets/asap-festa-20-anos-10.jpg.asset.json";
 import guarulhosCover from "@/assets/guarulhos-restricao-cargas.jpg.asset.json";
 import truckContainer from "@/assets/truck-container.png";
 import { operationYardPhoto } from "@/lib/infrastructure-photos";
@@ -13,12 +23,56 @@ export interface BlogArticle {
   date: string;
   readingMinutes: number;
   imageCaption?: string;
+  gallery?: { image: string; alt: string; caption: string }[];
+  relatedLinks?: { label: string; path: string }[];
   editorialNote?: string;
   source?: { label: string; url: string };
   restrictionPeriod?: { startUtc: string; endUtc: string; expectedResumptionDate: string };
   sections: { title: string; paragraphs: string[]; items?: string[] }[];
 }
 export const articles: BlogArticle[] = [
+  {
+    slug: "festa-20-anos-asap-transportes",
+    title: "ASAP Transportes celebra 20 anos: uma festa para guardar na história",
+    category: "Institucional",
+    date: "2026-12-31",
+    readingMinutes: 3,
+    excerpt: "Uma celebração de duas décadas de trajetória, encontros e gratidão. Veja os registros da festa de 20 anos da ASAP Transportes.",
+    image: anniversaryPhoto1.url,
+    imageAlt: "Grupo reunido diante do painel comemorativo de 20 anos da ASAP Transportes",
+    imageCaption: "Um dos encontros registrados na festa de 20 anos da ASAP Transportes.",
+    sections: [
+      { title: "Uma comemoração com a nossa identidade", paragraphs: [
+        "Comemorar 20 anos é olhar para o caminho percorrido e reconhecer as pessoas que fazem parte dele. Realizada em 22 de novembro, a festa de aniversário da ASAP Transportes marcou esse momento com encontros, sorrisos e registros que passam a integrar a nossa história.",
+        "O azul e o dourado deram o tom da celebração. O painel com a marca da ASAP e o destaque para os 20 anos, acompanhado por balões nas cores da empresa, criou o cenário para as fotos e para as lembranças dessa ocasião especial."
+      ] },
+      { title: "Duas décadas construídas com trabalho e parceria", paragraphs: [
+        "A ASAP Transportes iniciou suas atividades em 2006, reunindo a experiência e o espírito empreendedor de Rodrigo Sardinha e Queila Paiva. Ao longo dessa trajetória, o trabalho e as parcerias acompanharam a evolução da empresa na região do Porto de Santos.",
+        "A comemoração dos 20 anos é uma oportunidade de valorizar esse percurso: os primeiros passos, os desafios e cada nova etapa de crescimento. Por trás da estrutura e das operações, existe uma história feita por pessoas."
+      ] },
+      { title: "Encontros que viram memória", paragraphs: [
+        "As fotografias da festa mostram momentos compartilhados diante do painel comemorativo, retratos em grupo e detalhes da celebração. São registros de uma ocasião dedicada a celebrar, para além da rotina de trabalho.",
+        "Reunimos nesta publicação as imagens da festa para que esse capítulo possa ser revisto e lembrado. Cada foto preserva um pouco do clima da comemoração e da alegria de chegar a esse marco."
+      ] },
+      { title: "Nossa gratidão a quem faz parte dessa história", paragraphs: [
+        "A todos que fazem parte da trajetória da ASAP Transportes — colaboradores, clientes e parceiros —, o nosso agradecimento. Celebrar duas décadas também é reconhecer a confiança e as relações construídas ao longo do tempo.",
+        "Seguimos em frente com a mesma essência: trabalhar com seriedade, cultivar parcerias e construir o próximo capítulo. Obrigado por fazer parte dos nossos 20 anos!"
+      ] }
+    ],
+    relatedLinks: [{ label: "Conheça a nossa história", path: "/a-empresa/nossa-historia" }],
+    gallery: [
+      { image: anniversaryPhoto2.url, alt: "Painel de 20 anos da ASAP com decoração azul e dourada", caption: "O cenário preparado para celebrar os 20 anos." },
+      { image: anniversaryPhoto3.url, alt: "Quatro pessoas posando diante do painel da festa de 20 anos", caption: "Encontros e lembranças da comemoração." },
+      { image: anniversaryPhoto4.url, alt: "Duas pessoas junto ao painel comemorativo da ASAP Transportes", caption: "Um registro especial da festa." },
+      { image: anniversaryPhoto5.url, alt: "Participantes ao lado da marca comemorativa de 20 anos", caption: "A marca da ASAP presente na celebração." },
+      { image: anniversaryPhoto6.url, alt: "Grupo de participantes reunido na festa de aniversário da ASAP", caption: "Sorrisos compartilhados nos 20 anos da ASAP." },
+      { image: anniversaryPhoto7.url, alt: "Participantes posando no cenário azul e dourado da festa", caption: "Mais um encontro para guardar na história." },
+      { image: anniversaryPhoto8.url, alt: "Retrato de grupo diante da decoração de aniversário da ASAP", caption: "Momentos da nossa comemoração." },
+      { image: anniversaryPhoto9.url, alt: "Duas pessoas com um cheque comemorativo durante a festa", caption: "Um dos registros da celebração enviados pela ASAP." },
+      { image: anniversaryPhoto10.url, alt: "Detalhe do serviço de bebidas na festa de 20 anos da ASAP", caption: "Detalhes que também fazem parte das lembranças da festa." }
+    ]
+  },
+
 {
   "slug": "guarulhos-restricao-temporaria-cargas",
   "title": "Aeroporto de Guarulhos suspende temporariamente o recebimento de cargas secas de importação",

@@ -10,12 +10,12 @@ const loginLink = (container: HTMLElement) =>
   within(container).getAllByRole("link", { name: /Área do cliente/ }).find(link => link.getAttribute("href") === LOGIN_URL);
 
 describe("botão Área do cliente no cabeçalho", () => {
-  it("fica ao lado do orçamento e abre o login do sistema", () => {
+  it("fica ao lado da intranet e abre o login do sistema", () => {
     window.history.pushState({}, "", "/");
     const view = render(<App />);
     const header = screen.getByRole("banner");
-    const quote = within(header).getByRole("link", { name: /Faça um Orçamento/ });
-    const area = quote.previousElementSibling as HTMLElement | null;
+    const quote = within(header).getByRole("link", { name: "Intranet" });
+    const area = within(header).getByRole("link", { name: /Área do cliente/ });
     expect(area).not.toBeNull();
     expect(area).toHaveAttribute("href", LOGIN_URL);
     expect(area).toHaveAttribute("target", "_blank");
@@ -33,7 +33,7 @@ describe("botão Área do cliente no cabeçalho", () => {
     view.unmount();
   });
 
-  it("aparece ao lado do orçamento também no menu do celular", async () => {
+  it("aparece junto à intranet também no menu do celular", async () => {
     window.history.pushState({}, "", "/");
     const view = render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
@@ -41,7 +41,7 @@ describe("botão Área do cliente no cabeçalho", () => {
     const area = loginLink(sheet);
     expect(area).toBeDefined();
     expect(area).toHaveAttribute("target", "_blank");
-    const quote = within(sheet).getByRole("link", { name: /Faça um Orçamento/ });
+    const quote = within(sheet).getByRole("link", { name: "Intranet" });
     expect(area!.parentElement).toBe(quote.parentElement);
     view.unmount();
   });

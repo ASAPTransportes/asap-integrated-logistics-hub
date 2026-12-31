@@ -1,5 +1,4 @@
 import { t } from "@/lib/i18n";
-import QuoteLink from "@/components/QuoteLink";
 import { useEffect, useState } from "react";
 import { Menu, Phone, ChevronDown, ArrowUpRight, Instagram, Linkedin, Facebook, Truck, Container } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +27,7 @@ const Header = () => {
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
   }, []);
-  const navLinks = [{ label: t("Início"), href: "/" }, { label: t("A empresa"), href: "/a-empresa" }, { label: t("Frota e Estrutura"), href: "/infraestrutura" }, { label: t("Notícias"), href: "/noticias" }, { label: t("Intranet"), href: "/intranet" }];
+  const navLinks = [{ label: t("Início"), href: "/" }, { label: t("A empresa"), href: "/a-empresa" }, { label: t("Frota e Estrutura"), href: "/infraestrutura" }, { label: t("Notícias"), href: "/noticias" }];
   const activeClass = (path: string) => location.pathname === path ? "bg-primary/5 text-primary" : "text-muted-foreground";
   return (
     <header className="site-header fixed inset-x-0 top-0 z-40 border-b border-border bg-background shadow-card">
@@ -83,7 +82,7 @@ const Header = () => {
         </nav>
         <div className="flex items-center gap-2">
           <Button variant="outline" className="hidden lg:inline-flex" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">{t("Área do cliente ")}<ArrowUpRight /></a></Button>
-          <Button variant="cta" className="hidden sm:inline-flex" asChild><QuoteLink onClick={closeMenus}>{t("Faça um Orçamento ")}<ArrowUpRight /></QuoteLink></Button>
+          <Button variant="outline" className="hidden lg:inline-flex" asChild><Link to="/intranet" onClick={closeMenus}>{t("Intranet")}<ArrowUpRight /></Link></Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 2xl:hidden" aria-label={t("Abrir menu")}><Menu className="h-5 w-5" /></Button></SheetTrigger>
             <SheetContent className="mobile-menu-sheet flex h-[100dvh] w-full flex-col gap-0 p-0 sm:max-w-md 2xl:hidden">
@@ -100,7 +99,7 @@ const Header = () => {
                 <Button variant="ghost" className="h-12 w-full justify-between px-3 text-base" aria-expanded={mobileContactOpen} aria-controls="mobile-contact" onClick={() => { setMobileContactOpen(!mobileContactOpen); setMobileServicesOpen(false); }}>{t("Fale Conosco ")}<ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${mobileContactOpen ? "rotate-180" : ""}`} /></Button>
                 {mobileContactOpen && <div id="mobile-contact" className="mt-2 rounded-lg bg-muted p-2"><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/carreiras" onClick={closeMenus}>{t("Carreiras")}<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/contato" onClick={closeMenus}>{t("Contato")}<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/como-estou-dirigindo" onClick={closeMenus}>{t("Como estou dirigindo")}<ArrowUpRight /></Link></Button><Button variant="ghost" className="h-12 w-full justify-between" asChild><Link to="/seja-um-fornecedor" onClick={closeMenus}>{t("Seja um fornecedor")}<ArrowUpRight /></Link></Button></div>}
               </nav>
-              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="cta" className="h-12 w-full" asChild><QuoteLink onClick={closeMenus}>{t("Faça um Orçamento ")}<ArrowUpRight /></QuoteLink></Button><Button variant="outline" className="mt-2 h-12 w-full" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">{t("Área do cliente ")}<ArrowUpRight /></a></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{t(company.phone)}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label={t("Facebook da ASAP Transportes")}><Facebook /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label={t("Instagram da ASAP Transportes")}><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t("LinkedIn da ASAP Transportes")}><Linkedin /></a></Button></div></div></div>
+              <div className="mobile-menu-footer shrink-0 border-t border-border bg-background px-5 pt-4"><Button variant="outline" className="h-12 w-full" asChild><Link to="/intranet" onClick={closeMenus}>{t("Intranet")}<ArrowUpRight /></Link></Button><Button variant="outline" className="mt-2 h-12 w-full" asChild><a href={company.clientAreaUrl} target="_blank" rel="noopener noreferrer">{t("Área do cliente ")}<ArrowUpRight /></a></Button><div className="mt-3 flex items-center justify-between"><Button variant="ghost" className="h-11 px-0 text-sm" asChild><a href={company.phoneUrl}><Phone className="h-4 w-4" />{t(company.phone)}</a></Button><div className="flex"><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label={t("Facebook da ASAP Transportes")}><Facebook /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label={t("Instagram da ASAP Transportes")}><Instagram /></a></Button><Button variant="ghost" size="icon" className="h-11 w-11" asChild><a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t("LinkedIn da ASAP Transportes")}><Linkedin /></a></Button></div></div></div>
             </SheetContent>
           </Sheet>
         </div>

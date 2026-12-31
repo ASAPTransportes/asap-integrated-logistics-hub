@@ -1,4 +1,6 @@
 # Trabalho atual
+- [x] Igualar botões Intranet e Área do cliente e mover orçamento para botão flutuante amarelo.
+- [x] Criar artigo dos 20 anos com fotos reais e verificar listagem, leitura e imagens.
 - [x] Adicionar Intranet em construção e remover Área do cliente da barra superior.
 - [x] Retirar Brevo dos orçamentos e conferir armazenamento e WhatsApp.
 - [x] Acrescentar detalhes da operação mantendo contato e escolha WhatsApp/aguardar.
