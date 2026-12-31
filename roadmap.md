@@ -1,4 +1,5 @@
 # Trabalho atual
+- [x] Trocar o acesso por link por e-mail e senha e configurar as duas contas com segurança.
 - [x] Criar painel /admin protegido para os dois administradores.
 - [x] Substituir todos os envios externos por armazenamento privado e remover menções ao serviço antigo.
 - [x] Criar candidaturas por vaga e banco de talentos com currículo privado.
@@ -16,7 +17,7 @@
 - [ ] Configurar e testar alerta para queila@asaptransportes.com.br — aguarda configuração de domínio de e-mail pelo usuário.
 
 # Confirmações que dependem dos administradores
-- [ ] Confirmar recebimento do link de acesso nas duas caixas de e-mail e baixar um currículo real pelo painel.
+- [ ] Baixar um currículo real pelo painel.
 
 # Pendências anteriores que aguardam conteúdo ou acesso
 - Link oficial do comunicado GRU Airport e fotos reais de terminal.

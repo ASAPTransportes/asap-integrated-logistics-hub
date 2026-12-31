@@ -1,15 +1,26 @@
-import { render,screen,fireEvent } from '@testing-library/react';
+import { render,screen,fireEvent,waitFor } from '@testing-library/react';
 import { beforeEach,describe,expect,it,vi } from 'vitest';
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Admin from '@/pages/Admin';
 import { supabase } from '@/integrations/supabase/client';
-vi.mock('@/integrations/supabase/client',()=>({supabase:{auth:{getUser:vi.fn(),onAuthStateChange:vi.fn(()=>({data:{subscription:{unsubscribe:vi.fn()}}})),signOut:vi.fn(),signInWithOtp:vi.fn()},rpc:vi.fn(),from:vi.fn()}}));
+vi.mock('@/integrations/supabase/client',()=>({supabase:{auth:{getUser:vi.fn(),onAuthStateChange:vi.fn(()=>({data:{subscription:{unsubscribe:vi.fn()}}})),signOut:vi.fn(),signInWithPassword:vi.fn()},rpc:vi.fn(),from:vi.fn()}}));
 function show(){render(<HelmetProvider><QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><MemoryRouter><Admin/></MemoryRouter></QueryClientProvider></HelmetProvider>);}
 beforeEach(()=>{vi.mocked(supabase.from).mockClear();vi.mocked(supabase.rpc).mockReset();vi.mocked(supabase.auth.getUser).mockReset();});
 describe('painel restrito',()=>{
  it('never reads submissions when signed out',async()=>{vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:null},error:null} as never);show();await screen.findByRole('heading',{name:'Acesso restrito'});expect(supabase.from).not.toHaveBeenCalled();expect(supabase.rpc).not.toHaveBeenCalled();});
+ it('submits email and password without requesting an email link',async()=>{
+  vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:null},error:null} as never);
+  vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({data:{user:null,session:null},error:{message:'Invalid credentials'}} as never);
+  show();await screen.findByRole('heading',{name:'Acesso restrito'});
+  fireEvent.change(screen.getByLabelText('E-mail do administrador'),{target:{value:'queila@asaptransportes.com.br'}});
+  fireEvent.change(screen.getByLabelText('Senha'),{target:{value:'test-only-invalid-password'}});
+  fireEvent.click(screen.getByRole('button',{name:'Entrar'}));
+  await waitFor(()=>expect(supabase.auth.signInWithPassword).toHaveBeenCalledWith({email:'queila@asaptransportes.com.br',password:'test-only-invalid-password'}));
+  await screen.findByText('E-mail ou senha inválidos. Confira os dados e tente novamente.');
+  expect(supabase.from).not.toHaveBeenCalled();expect(screen.getByLabelText('Senha')).toHaveAttribute('type','password');
+ });
  it('never reads submissions for an account without the server role',async()=>{vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:{id:'test-id',email:'other@example.com'}},error:null} as never);vi.mocked(supabase.rpc).mockResolvedValue({data:false,error:null} as never);show();await screen.findByRole('alert');expect(supabase.from).not.toHaveBeenCalled();});
  it('lets a server-authorized administrator switch between the four channels',async()=>{
   vi.mocked(supabase.auth.getUser).mockResolvedValue({data:{user:{id:'test-id',email:'queila@asaptransportes.com.br'}},error:null} as never);vi.mocked(supabase.rpc).mockResolvedValue({data:true,error:null} as never);
