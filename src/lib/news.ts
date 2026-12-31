@@ -1,3 +1,4 @@
+import anniversaryCover from "@/assets/asap-festa-20-anos-capa.jpg.asset.json";
 import anniversaryPhoto1 from "@/assets/asap-festa-20-anos-01.jpg.asset.json";
 import anniversaryPhoto2 from "@/assets/asap-festa-20-anos-02.jpg.asset.json";
 import anniversaryPhoto3 from "@/assets/asap-festa-20-anos-03.jpg.asset.json";
@@ -38,8 +39,8 @@ export const articles: BlogArticle[] = [
     date: "2026-12-31",
     readingMinutes: 3,
     excerpt: "Uma celebração de duas décadas de trajetória, encontros e gratidão. Veja os registros da festa de 20 anos da ASAP Transportes.",
-    image: anniversaryPhoto1.url,
-    imageAlt: "Grupo reunido diante do painel comemorativo de 20 anos da ASAP Transportes",
+    image: anniversaryCover.url,
+    imageAlt: "Duas pessoas diante do painel azul e dourado da festa de 20 anos da ASAP Transportes",
     imageCaption: "Um dos encontros registrados na festa de 20 anos da ASAP Transportes.",
     sections: [
       { title: "Uma comemoração com a nossa identidade", paragraphs: [
@@ -61,6 +62,7 @@ export const articles: BlogArticle[] = [
     ],
     relatedLinks: [{ label: "Conheça a nossa história", path: "/a-empresa/nossa-historia" }],
     gallery: [
+      { image: anniversaryPhoto1.url, alt: "Grupo reunido diante do painel comemorativo de 20 anos da ASAP Transportes", caption: "Um dos encontros registrados na festa de 20 anos." },
       { image: anniversaryPhoto2.url, alt: "Painel de 20 anos da ASAP com decoração azul e dourada", caption: "O cenário preparado para celebrar os 20 anos." },
       { image: anniversaryPhoto3.url, alt: "Quatro pessoas posando diante do painel da festa de 20 anos", caption: "Encontros e lembranças da comemoração." },
       { image: anniversaryPhoto4.url, alt: "Duas pessoas junto ao painel comemorativo da ASAP Transportes", caption: "Um registro especial da festa." },

@@ -1,4 +1,6 @@
 # Trabalho atual
+- [x] Trocar a capa e converter a galeria dos 20 anos em carrossel.
+- [ ] Completar pelo menos 50 fotos — aguarda envio das demais fotos ou autorização do Google Drive.
 - [x] Igualar botões Intranet e Área do cliente e mover orçamento para botão flutuante amarelo.
 - [x] Criar artigo dos 20 anos com fotos reais e verificar listagem, leitura e imagens.
 - [x] Adicionar Intranet em construção e remover Área do cliente da barra superior.
