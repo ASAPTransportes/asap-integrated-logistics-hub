@@ -9,6 +9,46 @@ import anniversaryPhoto7 from "@/assets/asap-festa-20-anos-07.jpg.asset.json";
 import anniversaryPhoto8 from "@/assets/asap-festa-20-anos-08.jpg.asset.json";
 import anniversaryPhoto9 from "@/assets/asap-festa-20-anos-09.jpg.asset.json";
 import anniversaryPhoto10 from "@/assets/asap-festa-20-anos-10.jpg.asset.json";
+import anniversaryPhoto11 from "@/assets/asap-festa-20-anos-11.jpg.asset.json";
+import anniversaryPhoto12 from "@/assets/asap-festa-20-anos-12.jpg.asset.json";
+import anniversaryPhoto13 from "@/assets/asap-festa-20-anos-13.jpg.asset.json";
+import anniversaryPhoto14 from "@/assets/asap-festa-20-anos-14.jpg.asset.json";
+import anniversaryPhoto15 from "@/assets/asap-festa-20-anos-15.jpg.asset.json";
+import anniversaryPhoto16 from "@/assets/asap-festa-20-anos-16.jpg.asset.json";
+import anniversaryPhoto17 from "@/assets/asap-festa-20-anos-17.jpg.asset.json";
+import anniversaryPhoto18 from "@/assets/asap-festa-20-anos-18.jpg.asset.json";
+import anniversaryPhoto19 from "@/assets/asap-festa-20-anos-19.jpg.asset.json";
+import anniversaryPhoto20 from "@/assets/asap-festa-20-anos-20.jpg.asset.json";
+import anniversaryPhoto21 from "@/assets/asap-festa-20-anos-21.jpg.asset.json";
+import anniversaryPhoto22 from "@/assets/asap-festa-20-anos-22.jpg.asset.json";
+import anniversaryPhoto23 from "@/assets/asap-festa-20-anos-23.jpg.asset.json";
+import anniversaryPhoto24 from "@/assets/asap-festa-20-anos-24.jpg.asset.json";
+import anniversaryPhoto25 from "@/assets/asap-festa-20-anos-25.jpg.asset.json";
+import anniversaryPhoto26 from "@/assets/asap-festa-20-anos-26.jpg.asset.json";
+import anniversaryPhoto27 from "@/assets/asap-festa-20-anos-27.jpg.asset.json";
+import anniversaryPhoto28 from "@/assets/asap-festa-20-anos-28.jpg.asset.json";
+import anniversaryPhoto29 from "@/assets/asap-festa-20-anos-29.jpg.asset.json";
+import anniversaryPhoto30 from "@/assets/asap-festa-20-anos-30.jpg.asset.json";
+import anniversaryPhoto31 from "@/assets/asap-festa-20-anos-31.jpg.asset.json";
+import anniversaryPhoto32 from "@/assets/asap-festa-20-anos-32.jpg.asset.json";
+import anniversaryPhoto33 from "@/assets/asap-festa-20-anos-33.jpg.asset.json";
+import anniversaryPhoto34 from "@/assets/asap-festa-20-anos-34.jpg.asset.json";
+import anniversaryPhoto35 from "@/assets/asap-festa-20-anos-35.jpg.asset.json";
+import anniversaryPhoto36 from "@/assets/asap-festa-20-anos-36.jpg.asset.json";
+import anniversaryPhoto37 from "@/assets/asap-festa-20-anos-37.jpg.asset.json";
+import anniversaryPhoto38 from "@/assets/asap-festa-20-anos-38.jpg.asset.json";
+import anniversaryPhoto39 from "@/assets/asap-festa-20-anos-39.jpg.asset.json";
+import anniversaryPhoto40 from "@/assets/asap-festa-20-anos-40.jpg.asset.json";
+import anniversaryPhoto41 from "@/assets/asap-festa-20-anos-41.jpg.asset.json";
+import anniversaryPhoto42 from "@/assets/asap-festa-20-anos-42.jpg.asset.json";
+import anniversaryPhoto43 from "@/assets/asap-festa-20-anos-43.jpg.asset.json";
+import anniversaryPhoto44 from "@/assets/asap-festa-20-anos-44.jpg.asset.json";
+import anniversaryPhoto45 from "@/assets/asap-festa-20-anos-45.jpg.asset.json";
+import anniversaryPhoto46 from "@/assets/asap-festa-20-anos-46.jpg.asset.json";
+import anniversaryPhoto47 from "@/assets/asap-festa-20-anos-47.jpg.asset.json";
+import anniversaryPhoto48 from "@/assets/asap-festa-20-anos-48.jpg.asset.json";
+import anniversaryPhoto49 from "@/assets/asap-festa-20-anos-49.jpg.asset.json";
+import anniversaryPhoto50 from "@/assets/asap-festa-20-anos-50.jpg.asset.json";
 import guarulhosCover from "@/assets/guarulhos-restricao-cargas.jpg.asset.json";
 import truckContainer from "@/assets/truck-container.png";
 import { operationYardPhoto } from "@/lib/infrastructure-photos";
@@ -71,7 +111,47 @@ export const articles: BlogArticle[] = [
       { image: anniversaryPhoto7.url, alt: "Participantes posando no cenário azul e dourado da festa", caption: "Mais um encontro para guardar na história." },
       { image: anniversaryPhoto8.url, alt: "Retrato de grupo diante da decoração de aniversário da ASAP", caption: "Momentos da nossa comemoração." },
       { image: anniversaryPhoto9.url, alt: "Duas pessoas com um cheque comemorativo durante a festa", caption: "Um dos registros da celebração enviados pela ASAP." },
-      { image: anniversaryPhoto10.url, alt: "Detalhe do serviço de bebidas na festa de 20 anos da ASAP", caption: "Detalhes que também fazem parte das lembranças da festa." }
+      { image: anniversaryPhoto10.url, alt: "Detalhe do serviço de bebidas na festa de 20 anos da ASAP", caption: "Detalhes que também fazem parte das lembranças da festa." },
+      { image: anniversaryPhoto11.url, alt: "Registro 11 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto12.url, alt: "Vista do espaço da comemoração de 20 anos da ASAP", caption: "O espaço da nossa comemoração." },
+      { image: anniversaryPhoto13.url, alt: "Participantes reunidos no espaço da festa de 20 anos", caption: "Encontros durante a celebração." },
+      { image: anniversaryPhoto14.url, alt: "Detalhes da mesa de alimentos da festa de 20 anos", caption: "Detalhes preparados para a comemoração." },
+      { image: anniversaryPhoto15.url, alt: "Mesa com lembranças e detalhes da festa da ASAP", caption: "Detalhes da celebração dos 20 anos." },
+      { image: anniversaryPhoto16.url, alt: "Participantes conversando no ambiente da festa", caption: "Momentos compartilhados na celebração." },
+      { image: anniversaryPhoto17.url, alt: "Painel comemorativo azul e dourado dos 20 anos da ASAP", caption: "O cenário da comemoração dos 20 anos." },
+      { image: anniversaryPhoto18.url, alt: "Registro 18 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto19.url, alt: "Registro 19 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto20.url, alt: "Registro 20 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto21.url, alt: "Registro 21 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto22.url, alt: "Registro 22 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto23.url, alt: "Registro 23 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto24.url, alt: "Registro 24 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto25.url, alt: "Registro 25 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto26.url, alt: "Registro 26 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto27.url, alt: "Registro 27 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto28.url, alt: "Registro 28 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto29.url, alt: "Registro 29 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto30.url, alt: "Registro 30 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto31.url, alt: "Alimentos servidos durante a festa de aniversário da ASAP", caption: "Um registro dos detalhes da festa." },
+      { image: anniversaryPhoto32.url, alt: "Registro 32 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto33.url, alt: "Registro 33 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto34.url, alt: "Registro 34 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto35.url, alt: "Registro 35 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto36.url, alt: "Registro 36 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto37.url, alt: "Registro 37 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto38.url, alt: "Registro 38 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto39.url, alt: "Registro 39 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto40.url, alt: "Registro 40 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto41.url, alt: "Registro 41 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto42.url, alt: "Registro 42 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto43.url, alt: "Registro 43 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto44.url, alt: "Registro 44 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto45.url, alt: "Registro 45 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto46.url, alt: "Registro 46 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto47.url, alt: "Registro 47 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto48.url, alt: "Registro 48 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." },
+      { image: anniversaryPhoto49.url, alt: "Duas pessoas reunidas no espaço da comemoração", caption: "Um encontro registrado durante a festa." },
+      { image: anniversaryPhoto50.url, alt: "Registro 50 de participantes diante do painel dos 20 anos da ASAP Transportes", caption: "Encontros e lembranças da festa de 20 anos." }
     ]
   },
 

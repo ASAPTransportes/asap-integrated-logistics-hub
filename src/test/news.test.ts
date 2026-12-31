@@ -2,6 +2,12 @@ import { describe, it, expect } from "vitest";
 import { articles, filterArticles } from "@/lib/news";
 
 describe("blog discovery", () => {
+  it("includes at least fifty distinct anniversary photos and preserves the chosen cover", () => {
+    const article = articles.find(item => item.slug === "festa-20-anos-asap-transportes");
+    expect(article?.gallery?.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(article?.gallery?.map(photo => photo.image)).size).toBe(article?.gallery?.length);
+    expect(article?.image).toContain("asap-festa-20-anos-capa.jpg");
+  });
   it("filters publications by category", () => {
     expect(filterArticles("", "Terminal").map(article => article.slug)).toEqual(["servicos-de-terminal"]);
   });
