@@ -1,5 +1,20 @@
 import { company } from "@/lib/company";
 
+export const careerInterestAreas = [
+  "Comércio Exterior",
+  "Logística",
+  "Operacional / Expedição",
+  "Transporte / Motoristas",
+  "Comercial / Vendas",
+  "Financeiro / Faturamento",
+  "Administrativo",
+  "Recursos Humanos",
+  "Compras",
+  "Tecnologia / TI",
+  "Marketing",
+  "Outra"
+] as const;
+
 export const careerOpenings = [
   {
     id: "estagio-operacoes",

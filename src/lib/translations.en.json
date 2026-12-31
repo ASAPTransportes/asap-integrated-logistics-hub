@@ -967,5 +967,17 @@
   "Informe sua área de interesse.": "Enter your area of interest.",
   "Informe a cidade de interesse.": "Enter your preferred city.",
   "Os orçamentos, relatos de condução, propostas de fornecedores e candidaturas são salvos no Lovable Cloud para atendimento da ASAP e consultados somente pelos administradores autorizados. Currículos são armazenados em área privada. Após salvar o orçamento, você pode continuar pelo WhatsApp ou aguardar contato. O painel administrativo tem acesso restrito por e-mail; a Área do cliente leva a um sistema externo.": "Quotes, driving reports, supplier proposals and applications are stored in Lovable Cloud for ASAP and can only be reviewed by authorized administrators. Resumes are stored privately. After saving a quote, you can continue on WhatsApp or wait for contact. The admin panel has restricted email access; the customer area links to an external system.",
-  "Usamos os dados enviados para responder solicitações, preparar propostas, avaliar relatos, fornecedores e candidaturas. O preenchimento não autoriza automaticamente o envio de publicidade. Ao escolher continuar pelo WhatsApp, seus dados também são incluídos na mensagem que você decide enviar.": "We use submitted information to respond to requests, prepare proposals and review reports, suppliers and applications. Submission does not automatically authorize advertising. When you continue on WhatsApp, your information is included in the message you choose to send."
+  "Usamos os dados enviados para responder solicitações, preparar propostas, avaliar relatos, fornecedores e candidaturas. O preenchimento não autoriza automaticamente o envio de publicidade. Ao escolher continuar pelo WhatsApp, seus dados também são incluídos na mensagem que você decide enviar.": "We use submitted information to respond to requests, prepare proposals and review reports, suppliers and applications. Submission does not automatically authorize advertising. When you continue on WhatsApp, your information is included in the message you choose to send.",
+  "Comércio Exterior": "International Trade",
+  "Operacional / Expedição": "Operations / Dispatch",
+  "Transporte / Motoristas": "Transportation / Drivers",
+  "Comercial / Vendas": "Commercial / Sales",
+  "Financeiro / Faturamento": "Finance / Billing",
+  "Administrativo": "Administration",
+  "Recursos Humanos": "Human Resources",
+  "Compras": "Purchasing",
+  "Tecnologia / TI": "Technology / IT",
+  "Marketing": "Marketing",
+  "Outra": "Other",
+  "Selecione": "Select"
 }

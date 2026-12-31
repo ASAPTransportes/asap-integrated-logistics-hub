@@ -1,4 +1,5 @@
 # Trabalho atual
+- [x] Conferir lista de áreas de interesse nas candidaturas e validação privada.
 - [x] Criar e conferir /rh com acesso exclusivo às candidaturas, mantendo /admin.
 - [x] Configurar a conta de recrutamento com a senha exclusiva salva em Segredos.
 - [x] Trocar o acesso por link por e-mail e senha e configurar as duas contas com segurança.

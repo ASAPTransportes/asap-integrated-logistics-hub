@@ -2,7 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3.25.76';
 const text=(max:number)=>z.string().trim().max(max);
-const schema=z.object({name:text(200).min(2),email:text(254).email(),phone:text(25).refine(v=>!v||/^[1-9]{2}\d{8,9}$/.test(v)),vacancy:z.enum(['Estagiário(a) de Operações','Banco de talentos']),interest:text(200).min(1),location:text(200).min(1),presentation:text(2000),trap:z.literal('')});
+const schema=z.object({name:text(200).min(2),email:text(254).email(),phone:text(25).refine(v=>!v||/^[1-9]{2}\d{8,9}$/.test(v)),vacancy:z.enum(['Estagiário(a) de Operações','Banco de talentos']),interest:z.enum(["Comércio Exterior", "Logística", "Operacional / Expedição", "Transporte / Motoristas", "Comercial / Vendas", "Financeiro / Faturamento", "Administrativo", "Recursos Humanos", "Compras", "Tecnologia / TI", "Marketing", "Outra"]),location:text(200).min(1),presentation:text(2000),trap:z.literal('')});
 const reply=(status:number,body:object)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders,'Content-Type':'application/json'}});
 // Public upload: creates a private object and record only; no public read URL.
 Deno.serve(async req=>{

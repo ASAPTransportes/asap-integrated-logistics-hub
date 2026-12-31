@@ -1,11 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { careerInterestAreas } from '@/lib/careers';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applicationSchema, submitApplication, validateResume } from '@/lib/application-form';
 import { supabase } from '@/integrations/supabase/client';
 vi.mock('@/integrations/supabase/client',()=>({supabase:{functions:{invoke:vi.fn()}}}));
-const values={name:'Pessoa Teste',email:'qa@example.com',phone:'',vacancy:'Banco de talentos',interest:'Operações',location:'Santos',presentation:'',trap:''};
+const values={name:'Pessoa Teste',email:'qa@example.com',phone:'',vacancy:'Banco de talentos',interest:'Logística',location:'Santos',presentation:'',trap:''};
 const file=new File(['%PDF-1.4\n teste'], 'curriculo.pdf',{type:'application/pdf'});
 beforeEach(()=>vi.mocked(supabase.functions.invoke).mockReset().mockResolvedValue({data:{success:true},error:null} as never));
 describe('candidaturas privadas',()=>{
+ it('offers exactly the confirmed areas',()=>expect([...careerInterestAreas]).toEqual(["Comércio Exterior", "Logística", "Operacional / Expedição", "Transporte / Motoristas", "Comercial / Vendas", "Financeiro / Faturamento", "Administrativo", "Recursos Humanos", "Compras", "Tecnologia / TI", "Marketing", "Outra"]));
+ it.each(careerInterestAreas)('accepts interest %s',interest=>expect(applicationSchema.safeParse({...values,interest}).success).toBe(true));
+ it.each(['','Inventada'])('rejects interest %s',interest=>expect(applicationSchema.safeParse({...values,interest}).success).toBe(false));
+ it('keeps server validation aligned with the confirmed options',()=>{
+  const server=readFileSync('supabase/functions/submit-application/index.ts','utf8');
+  const match=server.match(/interest:z\.enum\((\[[^\]]+\])\)/);
+  expect(match).not.toBeNull();
+  expect(JSON.parse(match![1])).toEqual([...careerInterestAreas]);
+ });
  it.each(['Banco de talentos','Estagiário(a) de Operações'])('accepts %s',vacancy=>expect(applicationSchema.safeParse({...values,vacancy}).success).toBe(true));
  it('rejects an unknown vacancy',()=>expect(applicationSchema.safeParse({...values,vacancy:'Inventada'}).success).toBe(false));
  it('accepts an optional phone and presentation',()=>expect(applicationSchema.safeParse(values).success).toBe(true));
