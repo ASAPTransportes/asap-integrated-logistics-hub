@@ -15,6 +15,13 @@
       "when": 1797907420111,
       "tag": "0001_allow_quote_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798747372331,
+      "tag": "0002_admin_panel_and_applications",
+      "breakpoints": true
     }
   ]
 }

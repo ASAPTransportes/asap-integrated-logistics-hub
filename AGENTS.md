@@ -19,7 +19,7 @@
 - Keep licensing authority logos and neutral regulatory descriptions in the infrastructure mapping, reusing the padded logo slot without asserting unverified license status or validity.
 - Share photo-card interaction styles between operational and news cards; keep imagery unchanged and apply the same text-area colors on hover and keyboard focus, with reduced-motion support.
 - Use the shared Sheet for mobile navigation with scrollable groups and a fixed contact area, so focus trapping, scroll locking and dismissal remain accessible on small screens.
-- Keep vacancies and application-link generation in `src/lib/careers.ts`, using the recruitment contact from company data so vacancy rendering and email destinations remain consistent.
+- Keep vacancies in `src/lib/careers.ts` and use the private application form for both published jobs and the talent pool.
 - Reuse service and terminal photo mappings in the shared service listing so home and services use the same operational imagery.
 - Share photo-led institutional headers through `PhotoBanner`; reuse `HeroSection` for home and company so photo contrast and carousel behavior stay consistent.
 - Keep news title typing isolated in `NewsTypewriter`, with a static accessible label and reduced-motion fallback so changing words never disrupt reading or layout.
@@ -29,13 +29,15 @@
 - Render `PortoBrasilBlock` right after the fleet counters on home and infrastructure, with coverage data from `src/lib/company.ts`.
 - Keep mission, vision and values in `src/lib/company.ts`, rendered via shared `CompanyPillars` cards with the photo-card hover.- Page first sections use the shared `page-hero-*`, `hero-reveal` and photo overlay/foreground tokens in `src/index.css`, so titles align on every route and stay legible.
 - Auto-deploy to KingHost on push to main via FTPS into `./`; destination already validated.
-- Use one global QuoteDialog; acknowledge Brevo contact delivery and Cloud request storage before choices to prevent false success.
-- Submit national phone numbers in Brevo SMS fields with the country code in SMS__COUNTRY_CODE only; validate quote fields inline before delivery so browser validation cannot silently block submission.
+- Use one global QuoteDialog; acknowledge Cloud request storage before choices to prevent false success.
+- Normalize national phone numbers; validate quote fields inline before delivery so browser validation cannot silently block submission.
 
 - Keep company history in a dedicated editorial data module and share CompanyMenu across institutional pages so the existing About URL remains stable.
 
-- Keep driving reports and supplier proposals in separate Brevo forms (`driving-report.ts`, `supplier-form.ts`) with the supplied field names and acknowledgement checks, so each channel and quote delivery stay independent.
+- Keep driving reports and supplier proposals in separate clients (`driving-report.ts`, `supplier-form.ts`) with the supplied field names and Cloud acknowledgement checks, so each channel and quote delivery stay independent.
 
 - Keep US English display translations in `src/lib/translations.en.json`, use `t` only for displayed text, and persist the site language through `LanguageProvider`; preserve Portuguese editorial source data, routes, form field names, numeric choices, and all blog article content so switching language never changes business data or delivery.
 
 - Isolate quote operation validation and Cloud alerts from report and supplier delivery.
+
+- Authorize /admin reads via user_roles and RLS; keep resumes private, with admin-only signed downloads.

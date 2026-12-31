@@ -3,7 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import QuoteDialog from "@/components/QuoteDialog";
 import QuoteLink from "@/components/QuoteLink";
-import { brevoFormUrl, quoteFormSchema, quoteWhatsAppUrl, submitQuote } from "@/lib/quote-form";
+import { quoteFormSchema, quoteWhatsAppUrl } from "@/lib/quote-form";
 import { company } from "@/lib/company";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -17,54 +17,14 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("Brevo quote delivery", () => {
-  it("sends the exact field mapping from the owner's form", async () => {
-    await submitQuote(contact);
-    const [url, options] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe(`${brevoFormUrl}?isAjax=1`);
-    expect(options?.method).toBe("POST");
-    const body = options?.body as FormData;
-    expect(body.get("_DETECTED_POSTALCODE")).toBe(contact.nome);
-    expect(body.get("_DETECTED_CITY")).toBe(contact.empresa);
-    expect(body.get("EMAIL")).toBe(contact.email);
-    expect(body.get("SMS")).toBe("11900000000");
-    expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
-    expect(body.get("locale")).toBe("pt");
-  });
-  it("does not treat a rejected lead as sent, even with HTTP 200", async () => {
-    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ success: false, message: "Brevo rejected submission" }) } as Response);
-    await expect(submitQuote(contact)).rejects.toThrow("Brevo rejected submission");
-  });
-  it("preserves the provider's validation error for HTTP 400", async () => {
-    vi.mocked(fetch).mockResolvedValue({ ok: false, json: async () => ({ success: false, errors: { SMS: "Invalid phone" } }) } as Response);
-    await expect(submitQuote(contact)).rejects.toThrow("Invalid phone");
-  });
-  it("does not treat an unreadable response as sent", async () => {
-    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => { throw new SyntaxError(); } } as unknown as Response);
-    await expect(submitQuote(contact)).rejects.toThrow();
-  });
-  it("does not treat a null response as sent", async () => {
-    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => null } as Response);
-    await expect(submitQuote(contact)).rejects.toThrow("Não foi possível confirmar o envio.");
-  });
-  it("sends a prefixed input with its country code separated exactly once", async () => {
-    await submitQuote({ ...contact, telefone: "+55 (13) 99999-9999" });
-    const body = vi.mocked(fetch).mock.calls[0][1]?.body as FormData;
-    expect(body.get("SMS")).toBe("13999999999");
-    expect(body.get("SMS__COUNTRY_CODE")).toBe("+55");
-  });
-  it("rejects invalid input before sending it externally", async () => {
-    await expect(submitQuote({ ...contact, email: "invalid" })).rejects.toThrow();
-    expect(fetch).not.toHaveBeenCalled();
+describe("Quote validation and Cloud delivery", () => {
+  it("rejects invalid contact data", () => {
+    expect(quoteFormSchema.safeParse({ ...contact, email: "invalid" }).success).toBe(false);
     expect(quoteFormSchema.safeParse({ ...contact, telefone: "123" }).success).toBe(false);
   });
   it("accepts the same phone with or without the Brazilian country code", () => {
     expect(quoteFormSchema.parse({ ...contact, telefone: "+55 (11) 90000-0000" }).telefone).toBe("11900000000");
     expect(quoteFormSchema.parse({ ...contact, telefone: "(11) 90000-0000" }).telefone).toBe("11900000000");
-  });
-  it("blocks filled spam traps before sending", async () => {
-    await expect(submitQuote(contact, "bot")).rejects.toThrow();
-    expect(fetch).not.toHaveBeenCalled();
   });
   it("opens the official WhatsApp with encoded contact and service data", () => {
     const url = new URL(quoteWhatsAppUrl(contact, "Container FCL"));

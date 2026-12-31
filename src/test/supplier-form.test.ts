@@ -1,24 +1,20 @@
+import { supabase } from "@/integrations/supabase/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { submitSupplier, supplierFormSchema, supplierFormUrl } from "@/lib/supplier-form";
+import { submitSupplier, supplierFormSchema } from "@/lib/supplier-form";
 
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
 const contact = { NOME: "Teste QA", TELEFONE: "(13) 90000-0000", EMAIL: "qa@example.com", PRODUTO: "Pneus para caminhões", email_address_check: "" };
 beforeEach(() => {
+  vi.mocked(supabase.functions.invoke).mockReset().mockResolvedValue({data:{success:true},error:null} as never);
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) }));
   Object.defineProperty(AbortSignal, "timeout", { configurable: true, value: () => new AbortController().signal });
 });
 afterEach(() => vi.unstubAllGlobals());
-describe("formulário Brevo de fornecedores", () => {
-  it("sends the supplied Brevo fields to the supplier form", async () => {
+describe("formulário privado de fornecedores", () => {
+  it("saves the fields in Cloud without external delivery", async () => {
     await submitSupplier(contact);
-    const [url, options] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe(`${supplierFormUrl}?isAjax=1`);
-    const body = options?.body as FormData;
-    expect(body.get("NOME")).toBe("Teste QA");
-    expect(body.get("TELEFONE")).toBe("13900000000");
-    expect(body.get("EMAIL")).toBe("qa@example.com");
-    expect(body.get("PRODUTO")).toBe("Pneus para caminhões");
-    expect(body.get("email_address_check")).toBe("");
-    expect(body.get("locale")).toBe("pt");
+    expect(supabase.functions.invoke).toHaveBeenCalledWith("submit-channel", {body:{kind:"supplier",data:{...contact,TELEFONE:"13900000000"}}});
+    expect(fetch).not.toHaveBeenCalled();
   });
   it("keeps all supplied fields mandatory", () => {
     for (const field of ["NOME", "TELEFONE", "EMAIL", "PRODUTO"]) expect(supplierFormSchema.safeParse({ ...contact, [field]: "" }).success).toBe(false);
@@ -27,8 +23,10 @@ describe("formulário Brevo de fornecedores", () => {
     for (const changes of [{ PRODUTO: "a".repeat(501) }, { email_address_check: "spam" }]) await expect(submitSupplier({ ...contact, ...changes })).rejects.toThrow();
     expect(fetch).not.toHaveBeenCalled();
   });
-  it("does not confirm success when Brevo rejects the submission", async () => {
-    vi.mocked(fetch).mockResolvedValue({ ok: false, json: async () => ({ success: false, errors: { TELEFONE: "Telefone inválido" } }) } as Response);
-    await expect(submitSupplier(contact)).rejects.toThrow("Telefone inválido");
+  it("does not confirm success when storage fails, even with a successful HTTP response", async () => {
+    for (const response of [{data:{success:false},error:null},{data:null,error:new Error("failed")}]) {
+      vi.mocked(supabase.functions.invoke).mockResolvedValueOnce(response as never);
+      await expect(submitSupplier(contact)).rejects.toThrow();
+    }
   });
 });

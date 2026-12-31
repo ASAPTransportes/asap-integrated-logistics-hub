@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
 const request = { nome: 'Pessoa Teste', empresa: 'Empresa Teste', email: 'teste@example.com', telefone: '11900000000', origem: 'Santos', destino: 'São Paulo', quantidadeContainer: '2', tipoContainer: '40 Dry', peso: '12000', dimensoes: '12 × 2 × 2', mercadoria: 'Peças', valorMercadoria: '100.000,00' };
 describe('Quote operation details', () => {
-  it('saves only in Cloud without sending to Brevo', async () => {
+  it('saves only in Cloud without external delivery', async () => {
     const fetchMock = vi.fn(); vi.stubGlobal('fetch', fetchMock);
     vi.mocked(supabase.functions.invoke).mockResolvedValueOnce({ data: { success: true, notified: false }, error: null } as never);
     const id = crypto.randomUUID();
