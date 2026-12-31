@@ -22,6 +22,20 @@
       "when": 1798747372331,
       "tag": "0002_admin_panel_and_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798748378834,
+      "tag": "0003_add_hr_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798748393693,
+      "tag": "0004_restrict_hr_to_applications",
+      "breakpoints": true
     }
   ]
 }
